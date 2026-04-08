@@ -1,0 +1,55 @@
+#page-workouts .workout-rebuild-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+#page-workouts .planner-card{background:#fff;border:1px solid var(--border-light);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+#page-workouts .segmented{display:flex;gap:8px;flex-wrap:wrap}
+#page-workouts .seg-btn{padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:.18s}
+#page-workouts .seg-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 8px 18px rgba(194,24,91,.22)}
+#page-workouts .focus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+#page-workouts .focus-card{padding:14px;border-radius:14px;border:1.5px solid var(--border);background:#fff;cursor:pointer;transition:.18s}
+#page-workouts .focus-card.active{border-color:var(--primary);background:var(--primary-faint);box-shadow:0 8px 18px rgba(194,24,91,.1)}
+#page-workouts .lvl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#page-workouts .lvl-card{padding:14px;border-radius:14px;border:1.5px solid var(--border);cursor:pointer;background:#fff;transition:.18s}
+#page-workouts .lvl-card.active{border-color:var(--primary);background:var(--primary-faint)}
+#page-workouts .mini-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#page-workouts .mini-kpi>div{background:var(--bg-2);border-radius:14px;padding:12px;text-align:center}
+#page-workouts .exercise-line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--border-light)}
+#page-workouts .exercise-line:last-child{border-bottom:none}
+#page-workouts .tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:var(--bg-2);font-size:11px;font-weight:700;color:var(--muted);margin-right:6px}
+#page-workouts .ai-box{background:linear-gradient(135deg,var(--primary-light),#fff);border:1px solid rgba(194,24,91,.2)}
+#page-workouts .empty-plan{padding:30px;text-align:center;color:var(--muted)}
+.tanya-demo-card{width:240px;height:240px;border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(180deg,#121217,#0B0B0E);border:1px solid rgba(255,255,255,.09);box-shadow:0 14px 34px rgba(0,0,0,.38)}
+.tanya-demo-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 25%, rgba(194,24,91,.2), transparent 45%), radial-gradient(circle at 80% 80%, rgba(14,165,233,.18), transparent 40%)}
+.tanya-demo-card .demo-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:2}
+.tanya-demo-card .demo-pill{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-weight:700}
+.tanya-demo-card .demo-body{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1}
+.tanya-demo-card .demo-bottom{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.tanya-demo-card .demo-name{font-size:16px;font-weight:800;color:#fff;line-height:1.2}
+.tanya-demo-card .demo-cue{font-size:12px;color:rgba(255,255,255,.72);margin-top:6px;line-height:1.45}
+.tanya-motion-wrap{width:132px;height:160px;position:relative}
+.tanya-motion-wrap .joint{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.35)}
+.tanya-motion-wrap .limb,.tanya-motion-wrap .bar{position:absolute;background:linear-gradient(180deg,#fff,#d4d4d8);transform-origin:top center;border-radius:999px;box-shadow:0 0 14px rgba(255,255,255,.14)}
+.tanya-motion-wrap .bar{height:10px;background:linear-gradient(90deg,#6b7280,#d1d5db)}
+.tanya-motion-wrap .arrow{position:absolute;color:#22d3ee;font-size:24px;font-weight:900;animation:tanyaPulse 1.2s ease-in-out infinite}
+@keyframes tanyaPulse{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-8px);opacity:1}}
+@media(max-width:768px){
+  #page-workouts .workout-rebuild-grid{grid-template-columns:1fr}
+  #page-workouts .lvl-row{grid-template-columns:1fr}
+  #page-workouts .mini-kpi{grid-template-columns:repeat(2,1fr)}
+}
+
+/* App-view overrides — force single column, no overflow */
+body.app-view #page-workouts .workout-rebuild-grid{grid-template-columns:1fr!important}
+body.app-view #page-workouts .lvl-row{grid-template-columns:1fr!important}
+body.app-view #page-workouts .mini-kpi{grid-template-columns:repeat(2,1fr)!important}
+body.app-view #page-workouts .focus-grid{grid-template-columns:repeat(2,1fr)!important}
+body.app-view #page-workouts .segmented{flex-wrap:wrap!important}
+body.app-view .page-body{overflow-x:hidden!important}
+body.app-view .page{overflow-x:hidden!important}
+body.app-view .main-content{overflow-x:hidden!important}
+/* Prevent any child from exceeding phone width */
+body.app-view .stats-grid{grid-template-columns:repeat(2,1fr)!important}
+body.app-view .card-selector{grid-template-columns:repeat(2,1fr)!important}
+body.app-view .form-row{grid-template-columns:1fr!important}
+body.app-view .form-row-3{grid-template-columns:1fr 1fr!important}
+/* All flex rows wrap */
+body.app-view [style*="display:flex"]{flex-wrap:wrap}
+</style>

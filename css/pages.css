@@ -1,0 +1,246 @@
+/* ── BADGES ─────────────────────────────────────────── */
+    /* ── MODAL ───────────────────────────────────────────── */
+    .modal-overlay{
+      position:fixed;inset:0;background:rgba(15,5,12,.65);z-index:1000;
+      display:none;align-items:center;justify-content:center;padding:20px;
+      backdrop-filter:blur(8px) saturate(150%);
+    }
+    .modal-overlay.open{display:flex}
+    .modal{
+      background:white;border-radius:22px;padding:30px;
+      width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
+      box-shadow:var(--shadow-float);
+      border:1px solid rgba(0,0,0,.05);
+    }
+    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .modal-title{font-size:16px;font-weight:700;letter-spacing:-.2px}
+    .modal-close{
+      background:#F4EFF2;border:none;font-size:18px;cursor:pointer;
+      color:var(--muted);width:32px;height:32px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      transition:background .15s,color .15s,transform .1s;
+    }
+    .modal-close:hover{background:#EAE0E7;color:var(--text)}
+    .modal-close:active{transform:scale(0.9)}
+    .modal-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+
+/* ── MODAL ──────────────────────────────────────────── */
+    /* ── TOAST ───────────────────────────────────────────── */
+    .toast{
+      position:fixed;bottom:24px;right:24px;
+      background:var(--text);color:white;
+      padding:13px 20px;border-radius:12px;font-size:13px;font-weight:500;
+      z-index:2000;
+      transform:translateY(20px);opacity:0;
+      transition:transform .3s var(--ease-spring),opacity .25s var(--ease-out);
+      pointer-events:none;max-width:320px;
+      box-shadow:0 8px 24px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.12);
+    }
+    .toast.show{transform:translateY(0);opacity:1}
+    .toast.success{background:#065F46}
+    .toast.error{background:var(--danger)}
+    .toast.info{background:#1D4ED8}
+
+
+/* ── TOAST ──────────────────────────────────────────── */
+    /* ── INLINE CALENDAR ─────────────────────────────────── */
+    .inline-cal{background:var(--bg-2);border:1.5px solid var(--border);border-radius:14px;padding:18px;user-select:none}
+    .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .cal-nav-btn{
+      background:white;border:1px solid var(--border);font-size:18px;cursor:pointer;
+      color:var(--primary);padding:4px 12px;border-radius:9px;
+      transition:background .15s,transform .1s var(--ease-spring),box-shadow .15s;
+    }
+    .cal-nav-btn:hover{background:var(--primary-light);box-shadow:0 2px 6px rgba(194,24,91,.15)}
+    .cal-nav-btn:active{transform:scale(0.94)}
+    .cal-nav-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .cal-month-label{font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+    .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}
+    .cal-dow span{text-align:center;font-size:10px;color:var(--muted);font-weight:700;padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+    .cal-day-btn{
+      aspect-ratio:1;border:none;border-radius:50%;cursor:pointer;font-size:12px;
+      background:none;font-family:inherit;font-weight:500;
+      transition:background .15s var(--ease-out),transform .15s var(--ease-spring),color .15s;
+    }
+    .cal-day-btn:hover:not(:disabled){background:var(--primary-light);color:var(--primary);transform:scale(1.08)}
+    .cal-day-btn:active:not(:disabled){transform:scale(0.93)}
+    .cal-day-btn:focus-visible{outline:2px solid var(--primary);outline-offset:1px;border-radius:50%}
+    .cal-day-btn.today{background:var(--primary-light);color:var(--primary);font-weight:700}
+    .cal-day-btn.selected{background:var(--primary)!important;color:white!important;font-weight:700;box-shadow:0 2px 8px rgba(194,24,91,.32)}
+    .cal-day-btn.period{background:#FCE4EC;color:#BE185D}
+    .cal-day-btn.predicted{background:#FFF0F5;color:#F472B6}
+    .cal-day-btn.ovulation{background:#FEF3C7;color:#92400E}
+    .cal-day-btn:disabled{opacity:.22;cursor:not-allowed}
+    .cal-selected-display{margin-top:10px;font-size:13px;color:var(--primary);font-weight:600;text-align:center;min-height:18px}
+
+
+/* ── INLINE CALENDAR ────────────────────────────────── */
+    /* ── TIP CARDS ───────────────────────────────────────── */
+    .tip-card{
+      background:white;border-radius:14px;
+      border-left:3px solid var(--gold);
+      padding:15px 18px;margin-bottom:10px;
+      box-shadow:var(--shadow);
+      transition:transform .2s var(--ease-spring),box-shadow .2s;
+    }
+    .tip-card:hover{transform:translateX(2px);box-shadow:var(--shadow-md)}
+    .tip-icon{font-size:20px;margin-bottom:5px}
+    .tip-title{font-size:13px;font-weight:700;margin-bottom:4px;letter-spacing:-.1px}
+    .tip-text{font-size:13px;color:var(--muted);line-height:1.6}
+
+
+/* ── TIP CARDS ──────────────────────────────────────── */
+    /* ── PHOTO GRID ──────────────────────────────────────── */
+    .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .photo-item{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:var(--bg);border:1.5px solid var(--border)}
+    .photo-item img{width:100%;height:100%;object-fit:cover}
+    .photo-delete{position:absolute;top:5px;right:5px;background:rgba(0,0,0,.65);color:white;border:none;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+    .photo-delete:hover{background:rgba(159,18,57,.9)}
+
+
+/* ── PHOTO GRID ─────────────────────────────────────── */
+    /* ── SUPPLEMENT ITEMS ────────────────────────────────── */
+    .supplement-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border-light)}
+    .supplement-item:last-child{border-bottom:none}
+    .supplement-info{flex:1;margin-left:10px}
+    .supplement-name{font-size:14px;font-weight:600}
+    .supplement-note{font-size:12px;color:var(--muted);margin-top:2px}
+    .checkbox-custom{
+      width:24px;height:24px;border-radius:7px;border:2px solid var(--border);cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      transition:all .15s var(--ease-spring);flex-shrink:0;background:white;
+    }
+    .checkbox-custom:hover{border-color:var(--primary);transform:scale(1.08)}
+    .checkbox-custom:active{transform:scale(0.93)}
+    .checkbox-custom.checked{background:var(--primary);border-color:var(--primary);color:white;font-size:13px;box-shadow:0 2px 6px rgba(194,24,91,.3)}
+
+
+/* ── SUPPLEMENT ITEMS ───────────────────────────────── */
+    /* ── EMPTY STATE ─────────────────────────────────────── */
+    .empty-state{text-align:center;padding:44px 20px;color:var(--muted)}
+    .empty-state-icon{font-size:52px;margin-bottom:14px;opacity:.5}
+    .empty-state-text{font-size:13px;letter-spacing:.02em;line-height:1.6}
+
+
+/* ── EMPTY STATE ────────────────────────────────────── */
+    /* ── SECTION TITLE ───────────────────────────────────── */
+    .section-title{
+      font-family:'DM Serif Display',serif;
+      font-size:17px;font-weight:400;color:var(--text);margin-bottom:12px;letter-spacing:-.2px;
+    }
+    .section-sub{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+
+
+/* ── SECTION TITLE ──────────────────────────────────── */
+    /* ── ONBOARDING ──────────────────────────────────────── */
+    #onboarding-screen{
+      min-height:100vh;display:none;padding:20px;position:relative;
+      background:linear-gradient(160deg,#FDF8FC 0%,#FAE8EF 50%,#F4EFF2 100%);
+    }
+    #onboarding-screen::before{
+      content:'';position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(194,24,91,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 10% 85%, rgba(194,24,91,.05) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .onboarding-container{max-width:600px;margin:0 auto;padding:24px 0;position:relative}
+    .onboarding-header{text-align:center;margin-bottom:24px}
+    .onboarding-logo{
+      font-family:'DM Serif Display',serif;
+      font-size:26px;font-weight:400;letter-spacing:-.3px;color:var(--text);margin-bottom:4px;
+    }
+    .onboarding-logo span{color:var(--primary)}
+    .onboarding-progress{height:4px;background:var(--border);border-radius:99px;margin-bottom:28px;overflow:hidden}
+    .onboarding-progress-fill{
+      height:100%;
+      background:linear-gradient(90deg,var(--primary) 0%,var(--accent) 100%);
+      transition:width .45s var(--ease-out);
+      box-shadow:0 1px 4px rgba(194,24,91,.35);
+    }
+    .step-indicator{font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+    .onboarding-step{display:none;background:white;border-radius:22px;padding:30px;box-shadow:var(--shadow-md)}
+    .onboarding-step.active{display:block}
+    .onboarding-title{
+      font-family:'DM Serif Display',serif;
+      font-size:22px;font-weight:400;margin-bottom:7px;letter-spacing:-.2px;line-height:1.25;
+    }
+    .onboarding-desc{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.65}
+
+
+/* ── ONBOARDING ─────────────────────────────────────── */
+    /* ── MOBILE BOTTOM NAV ──────────────────────────────��── */
+    .mobile-nav{
+      /* default: fixed to viewport for small-screen responsive use */
+      position:fixed;bottom:0;left:0;right:0;
+      background:rgba(12,12,14,.95);
+      backdrop-filter:blur(16px);
+      border-top:1px solid #1E1A22;
+      display:none;grid-template-columns:repeat(8,1fr);height:62px;z-index:200;
+    }
+    /* In app-view, main-content is position:relative + overflow:hidden,
+       so absolute positioning keeps nav inside the phone frame */
+    .mobile-nav-item{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+      font-size:9px;color:#484050;cursor:pointer;
+      transition:color .15s var(--ease-out),transform .15s var(--ease-spring);
+      letter-spacing:.03em;text-transform:uppercase;
+    }
+    .mobile-nav-item .nav-icon{font-size:19px}
+    .mobile-nav-item:hover{color:#7A7080;transform:translateY(-1px)}
+    .mobile-nav-item:active{transform:scale(0.9)}
+    .mobile-nav-item.active{color:var(--primary)}
+
+
+/* ── MOBILE BOTTOM NAV ──────────────────────────────── */
+    /* ── CHARTS ──────────────────────────────────────────── */
+    canvas{max-width:100%}
+
+
+/* ── CHARTS ─────────────────────────────────────────── */
+    /* ── MISC ────────────────────────────────────────────── */
+    .divider{height:1px;background:var(--border);margin:18px 0}
+    .text-muted{color:var(--muted)}
+    .text-primary{color:var(--primary)}
+    .text-danger{color:var(--danger)}
+    .text-sm{font-size:13px}
+    .text-xs{font-size:12px}
+    .font-bold{font-weight:700}
+    .flex{display:flex}.flex-1{flex:1}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-8{gap:8px}.gap-12{gap:12px}
+    .mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}
+    .w-full{width:100%}
+    hr.divider{border:none;border-top:1px solid var(--border);margin:18px 0}
+
+
+/* ── MISC ───────────────────────────────────────────── */
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media(max-width:1024px){
+      .sidebar{width:210px}
+      .main-content{margin-left:210px}
+    }
+    @media(max-width:768px){
+      .sidebar{transform:translateX(-100%)}
+      .sidebar.open{transform:translateX(0)}
+      .main-content{margin-left:0}
+      .mobile-nav{display:grid}
+      .page-body{padding:16px 16px 84px}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .form-row{grid-template-columns:1fr}
+      .form-row-3{grid-template-columns:1fr 1fr}
+      .photo-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:480px){
+      .form-row-3{grid-template-columns:1fr}
+      .card-selector{grid-template-columns:repeat(3,1fr)}
+    }
+
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+    /* ── FOCUS OUTLINE RESET (handle via focus-visible) ──── */
+    :focus{outline:none}
+    :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+
+/* ── FOCUS OUTLINE RESET ────────────────────────────── */

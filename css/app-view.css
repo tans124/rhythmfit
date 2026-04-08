@@ -1,0 +1,98 @@
+/* ── VIEW TOGGLE ─────────────────────────────────────── */
+    /* ── VIEW TOGGLE ──────────────────────────────────────── */
+    .view-toggle{
+      display:flex;align-items:center;background:#F3F0F6;border-radius:20px;
+      padding:3px;gap:2px;border:1px solid var(--border);
+    }
+    .view-toggle-btn{
+      display:flex;align-items:center;gap:5px;padding:5px 12px;
+      border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;
+      border:none;background:transparent;color:var(--muted);
+      transition:background .2s,color .2s,box-shadow .2s;letter-spacing:.01em;
+    }
+    .view-toggle-btn.active{
+      background:white;color:var(--primary);
+      box-shadow:0 1px 4px rgba(0,0,0,.12);
+    }
+
+    /* ══════════════════════════════════════════════════════
+       WEBSITE VIEW — original sidebar layout, content centered & slightly wider
+    ══════════════════════════════════════════════════════ */
+    /* Sidebar stays exactly as-is — no changes */
+    body.website-view .mobile-nav{display:none!important}
+    body.website-view .website-topnav{display:none!important}
+    /* Only change: widen the content area and center it */
+    body.website-view .page-body{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    /* Top nav — hidden in website view (sidebar handles navigation) */
+    .website-topnav{display:none}
+
+    /* ══════════════════════════════════════════════════════
+       APP VIEW — centered iOS phone mockup
+    ══════════════════════════════════════════════════════ */
+    body.app-view .sidebar{display:none}
+    body.app-view .website-topnav{display:none!important}
+    body.app-view .mobile-nav{display:grid!important}
+
+    /* Full-screen dark stage */
+    body.app-view #app-screen{
+      background:radial-gradient(ellipse 80% 60% at 50% 30%,#2A0A1C 0%,#0D0810 40%,#080810 100%);
+      height:100vh;width:100vw;overflow:hidden;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      padding:0;box-sizing:border-box;
+    }
+    /* Layout: centered */
+    body.app-view .app-layout{
+      display:flex;justify-content:center;align-items:center;
+      background:transparent;min-height:unset;width:auto;flex-shrink:0;
+    }
+    /* Phone frame: flex column so page grows and nav stays at bottom */
+    body.app-view .main-content{
+      width:390px;
+      height:100vh;
+      border-radius:0;
+      overflow:hidden;
+      display:flex;flex-direction:column;
+      position:relative;background:var(--bg);flex:unset;margin-left:0;
+      box-shadow:0 0 80px rgba(194,24,91,.25),0 0 0 1px rgba(255,255,255,.05);
+    }
+    /* Dynamic island notch */
+    body.app-view .main-content::before{
+      content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);
+      width:120px;height:32px;background:#0A0810;border-radius:18px;
+      z-index:9999;
+    }
+    body.app-view .main-content::after{display:none}
+
+    /* Scrollable page inside phone — flex:1 so it fills remaining space above the nav */
+    body.app-view .page{overflow-y:auto;flex:1;min-height:0;scrollbar-width:none}
+    body.app-view .page::-webkit-scrollbar{display:none}
+    body.app-view .page-header{
+      position:sticky;top:0;
+      padding:52px 16px 12px;
+      background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
+      z-index:50;border-bottom:1px solid var(--border);
+    }
+    body.app-view .page-body{padding:14px 14px 80px;max-width:unset}
+    body.app-view .stats-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+
+    /* Bottom tab bar — flex-shrink:0 keeps it pinned at bottom of the flex column */
+    body.app-view .mobile-nav{
+      position:static!important;
+      flex-shrink:0;
+      z-index:500;
+      background:rgba(253,251,255,.98);backdrop-filter:blur(20px);
+      border-top:1px solid rgba(194,24,91,.12);
+      padding:6px 0 10px;
+      grid-template-columns:repeat(8,1fr);height:auto!important;
+    }
+    body.app-view .mobile-nav-item{font-size:8px;padding:0 1px;letter-spacing:.02em}
+    body.app-view .mobile-nav-item .nav-icon{font-size:16px}
+
+    /* Show the web-view toggle overlay */
+    body.app-view #app-view-toggle{display:block!important}
+    .app-device-label{display:none}

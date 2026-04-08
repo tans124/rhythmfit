@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RhythmFit – Women's Health &amp; Fitness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Firebase v9 compat -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/app-view.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/workout-rebuild.css">
+  <link rel="stylesheet" href="css/skincare.css">
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-text"><svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><circle cx="22" cy="22" r="20" stroke="#C2185B" stroke-width="1.6"/><polyline points="6,22 10,22 13,13 16,31 19,22 24,22 26,16 28,22 38,22" fill="none" stroke="#C2185B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="auth-logo-wordmark">Rhythm<span>Fit</span></div></div><div class="auth-logo-sub">Women's Health &amp; Fitness</div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchAuthTab('login')">Sign In</div>
+      <div class="auth-tab" onclick="switchAuthTab('signup')">Create Account</div>
+    </div>
+    <!-- LOGIN -->
+    <div class="auth-form active" id="login-form">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="login-email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="login-password" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary w-full" onclick="doLogin()" style="width:100%;margin-top:4px">Sign In →</button>
+      <div class="auth-footer"><span onclick="doForgotPassword()" style="cursor:pointer;color:var(--primary)">Forgot password?</span></div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
+        <button onclick="enterDemoMode()" style="background:none;border:1.5px dashed var(--border);color:var(--muted);padding:8px 20px;border-radius:8px;cursor:pointer;font-size:12px;font-family:inherit;font-weight:600;letter-spacing:.03em;transition:all .15s" onmouseover="this.style.borderColor='var(--primary)';this.style.color='var(--primary)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">✨ Enter Demo Mode — skip login</button>
+      </div>
+    </div>
+    <!-- SIGNUP -->
+    <div class="auth-form" id="signup-form">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="signup-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="signup-email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="signup-password" placeholder="Min 6 characters">
+      </div>
+      <button class="btn btn-primary w-full" onclick="doSignup()" style="width:100%;margin-top:4px">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding-screen">
+  <div class="onboarding-container">
+    <div class="onboarding-header">
+      <div class="onboarding-logo">Rhythm<span>Fit</span></div>
+      <div style="margin-top:12px">
+        <button onclick="enterDemoMode()" style="background:rgba(194,24,91,.08);border:1.5px dashed rgba(194,24,91,.35);color:var(--primary);padding:8px 22px;border-radius:99px;cursor:pointer;font-size:12px;font-family:inherit;font-weight:600;letter-spacing:.04em;transition:all .2s" onmouseover="this.style.background='rgba(194,24,91,.14)'" onmouseout="this.style.background='rgba(194,24,91,.08)'">✨ Skip — Enter Demo Mode</button>
+      </div>
+    </div>
+    <div class="onboarding-progress"><div class="onboarding-progress-fill" id="ob-progress" style="width:16%"></div></div>
+
+    <!-- STEP 1: BASICS -->
+    <div class="onboarding-step active" data-step="1">
+      <div class="step-indicator">Step 1 of 6</div>
+      <h2 class="onboarding-title">Welcome! Let's get to know you 👋</h2>
+      <p class="onboarding-desc">This helps us personalise every recommendation just for you.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="ob-name" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-input" id="ob-dob">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Weight (lbs)</label>
+          <input type="number" class="form-input" id="ob-weight" placeholder="e.g. 135" min="60" max="450">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Height (cm)</label>
+          <input type="number" class="form-input" id="ob-height" placeholder="e.g. 165" min="100" max="220">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">What is your main goal?</label>
+        <div class="card-selector" id="ob-goal" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card-option" data-value="weight_loss" onclick="selectCard(this)">⚖️<br>Weight Loss</div>
+          <div class="card-option" data-value="muscle_gain" onclick="selectCard(this)">💪<br>Muscle Gain</div>
+          <div class="card-option selected" data-value="maintenance" onclick="selectCard(this)">🌿<br>Wellness</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">How active are you normally?</label>
+        <div class="card-selector" id="ob-activity" style="grid-template-columns:repeat(4,1fr)">
+          <div class="card-option" data-value="sedentary" onclick="selectCard(this)">🛋️<br>Sedentary</div>
+          <div class="card-option selected" data-value="light" onclick="selectCard(this)">🚶<br>Light</div>
+          <div class="card-option" data-value="moderate" onclick="selectCard(this)">🏃<br>Moderate</div>
+          <div class="card-option" data-value="active" onclick="selectCard(this)">🏋️<br>Very Active</div>
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content:flex-end">
+        <button class="btn btn-primary" onclick="obNext(1)">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: DIET -->
+    <div class="onboarding-step" data-step="2">
+      <div class="step-indicator">Step 2 of 6</div>
+      <h2 class="onboarding-title">What's your diet like? 🥗</h2>
+      <p class="onboarding-desc">We'll tailor all food suggestions and nutrition goals to your preferences.</p>
+      <div class="form-group">
+        <label class="form-label">Diet type</label>
+        <div class="card-selector" id="ob-diet" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card-option selected" data-value="vegetarian" onclick="selectCard(this)">🥬<br>Vegetarian</div>
+          <div class="card-option" data-value="vegan" onclick="selectCard(this)">🌱<br>Vegan</div>
+          <div class="card-option" data-value="non_veg" onclick="selectCard(this)">🍗<br>Non-Veg</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cuisine preference <span class="text-muted text-xs">(select all you like)</span></label>
+        <div class="chip-group" id="ob-cuisine">
+          <div class="chip selected" data-value="indian" onclick="toggleChip(this)">🇮🇳 Indian</div>
+          <div class="chip" data-value="mediterranean" onclick="toggleChip(this)">🫒 Mediterranean</div>
+          <div class="chip" data-value="asian" onclick="toggleChip(this)">🥢 Asian</div>
+          <div class="chip" data-value="continental" onclick="toggleChip(this)">🌍 Continental</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Any dietary restrictions?</label>
+        <div class="chip-group" id="ob-allergies">
+          <div class="chip" data-value="gluten_free" onclick="toggleChip(this)">Gluten-free</div>
+          <div class="chip" data-value="dairy_free" onclick="toggleChip(this)">Dairy-free</div>
+          <div class="chip" data-value="nut_free" onclick="toggleChip(this)">Nut-free</div>
+          <div class="chip" data-value="soy_free" onclick="toggleChip(this)">Soy-free</div>
+          <div class="chip none-chip selected" data-value="none" onclick="toggleNoneChip(this,'ob-allergies')">✓ None</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">How many meals do you eat per day?</label>
+        <div class="card-selector" id="ob-meals" style="grid-template-columns:repeat(4,1fr)">
+          <div class="card-option" data-value="2" onclick="selectCard(this)">2</div>
+          <div class="card-option selected" data-value="3" onclick="selectCard(this)">3</div>
+          <div class="card-option" data-value="4" onclick="selectCard(this)">4</div>
+          <div class="card-option" data-value="5" onclick="selectCard(this)">5+</div>
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content:space-between">
+        <button class="btn btn-secondary" onclick="obPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="obNext(2)">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: EXERCISE -->
+    <div class="onboarding-step" data-step="3">
+      <div class="step-indicator">Step 3 of 6</div>
+      <h2 class="onboarding-title">How do you like to work out? 💪</h2>
+      <p class="onboarding-desc">Select all that apply — we'll rotate workout types based on your cycle phase.</p>
+      <div class="form-group">
+        <label class="form-label">Exercise types you enjoy <span class="text-muted text-xs">(pick all)</span></label>
+        <div class="chip-group" id="ob-exercise">
+          <div class="chip selected" data-value="gym" onclick="toggleChip(this)">🏋️ Gym</div>
+          <div class="chip selected" data-value="home" onclick="toggleChip(this)">🏠 Home</div>
+          <div class="chip" data-value="yoga" onclick="toggleChip(this)">🧘 Yoga</div>
+          <div class="chip" data-value="cardio" onclick="toggleChip(this)">🏃 Cardio</div>
+          <div class="chip" data-value="dance" onclick="toggleChip(this)">💃 Dance</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">How much time can you spend per session?</label>
+        <div class="card-selector" id="ob-duration" style="grid-template-columns:repeat(5,1fr)">
+          <div class="card-option" data-value="15" onclick="selectCard(this)">15m</div>
+          <div class="card-option" data-value="30" onclick="selectCard(this)">30m</div>
+          <div class="card-option selected" data-value="45" onclick="selectCard(this)">45m</div>
+          <div class="card-option" data-value="60" onclick="selectCard(this)">60m</div>
+          <div class="card-option" data-value="90" onclick="selectCard(this)">90m+</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">What is your current fitness level?</label>
+        <div class="card-selector" id="ob-fitness" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card-option selected" data-value="beginner" onclick="selectCard(this)">🌱<br>Beginner<br><span style="font-size:11px;color:var(--muted)">Just starting</span></div>
+          <div class="card-option" data-value="intermediate" onclick="selectCard(this)">🔥<br>Intermediate<br><span style="font-size:11px;color:var(--muted)">1+ year</span></div>
+          <div class="card-option" data-value="advanced" onclick="selectCard(this)">⚡<br>Advanced<br><span style="font-size:11px;color:var(--muted)">3+ years</span></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">How many rest days per week?</label>
+        <div class="card-selector" id="ob-rest" style="grid-template-columns:repeat(4,1fr)">
+          <div class="card-option" data-value="1" onclick="selectCard(this)">1 day</div>
+          <div class="card-option selected" data-value="2" onclick="selectCard(this)">2 days</div>
+          <div class="card-option" data-value="3" onclick="selectCard(this)">3 days</div>
+          <div class="card-option" data-value="4" onclick="selectCard(this)">4 days</div>
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content:space-between">
+        <button class="btn btn-secondary" onclick="obPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="obNext(3)">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: CYCLE -->
+    <div class="onboarding-step" data-step="4">
+      <div class="step-indicator">Step 4 of 6</div>
+      <h2 class="onboarding-title">Tell us about your cycle 🌸</h2>
+      <p class="onboarding-desc">This powers all your daily recommendations — nutrition, workouts, mood tips and more.</p>
+      <div class="form-group">
+        <label class="form-label">When did your last period start?</label>
+        <div class="inline-cal">
+          <div class="cal-nav">
+            <button type="button" class="cal-nav-btn" onclick="calPrev('ob-cal')">‹</button>
+            <span class="cal-month-label" id="ob-cal-label"></span>
+            <button type="button" class="cal-nav-btn" onclick="calNext('ob-cal')">›</button>
+          </div>
+          <div class="cal-dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+          <div class="calendar-grid" id="ob-cal-grid"></div>
+        </div>
+        <input type="hidden" id="ob-last-period">
+        <div class="cal-selected-display" id="ob-cal-display">No date selected yet</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Avg. cycle length</label>
+          <div class="stepper">
+            <button type="button" onclick="stepperAdj('ob-cycle-len',-1,21,45)">−</button>
+            <input type="number" id="ob-cycle-len" value="28" readonly>
+            <span class="stepper-label">days</span>
+            <button type="button" onclick="stepperAdj('ob-cycle-len',1,21,45)">+</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Avg. period duration</label>
+          <div class="stepper">
+            <button type="button" onclick="stepperAdj('ob-period-dur',-1,2,10)">−</button>
+            <input type="number" id="ob-period-dur" value="4" readonly>
+            <span class="stepper-label">days</span>
+            <button type="button" onclick="stepperAdj('ob-period-dur',1,2,10)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Do you have any diagnosed menstrual conditions?</label>
+        <span class="form-sublabel">Helps us customise your tips and avoid harmful advice.</span>
+        <div class="chip-group" id="ob-conditions">
+          <div class="chip" data-value="PCOS" onclick="toggleNoneChip2(this,'ob-conditions')">PCOS</div>
+          <div class="chip" data-value="Endometriosis" onclick="toggleNoneChip2(this,'ob-conditions')">Endometriosis</div>
+          <div class="chip" data-value="PMDD" onclick="toggleNoneChip2(this,'ob-conditions')">PMDD</div>
+          <div class="chip" data-value="Fibroids" onclick="toggleNoneChip2(this,'ob-conditions')">Fibroids</div>
+          <div class="chip" data-value="Thyroid" onclick="toggleNoneChip2(this,'ob-conditions')">Thyroid Issues</div>
+          <div class="chip" data-value="Anemia" onclick="toggleNoneChip2(this,'ob-conditions')">Anemia</div>
+          <div class="chip none-chip selected" data-value="none" onclick="toggleNoneChip(this,'ob-conditions')">✓ None / Prefer not to say</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">What symptoms do you commonly experience?</label>
+        <div class="chip-group" id="ob-symptoms">
+          <div class="chip" data-value="cramps" onclick="toggleNoneChip2(this,'ob-symptoms')">😣 Cramps</div>
+          <div class="chip" data-value="bloating" onclick="toggleNoneChip2(this,'ob-symptoms')">🫧 Bloating</div>
+          <div class="chip" data-value="mood_swings" onclick="toggleNoneChip2(this,'ob-symptoms')">😤 Mood Swings</div>
+          <div class="chip" data-value="fatigue" onclick="toggleNoneChip2(this,'ob-symptoms')">😴 Fatigue</div>
+          <div class="chip" data-value="headaches" onclick="toggleNoneChip2(this,'ob-symptoms')">🤕 Headaches</div>
+          <div class="chip" data-value="back_pain" onclick="toggleNoneChip2(this,'ob-symptoms')">🔙 Back Pain</div>
+          <div class="chip" data-value="cravings" onclick="toggleNoneChip2(this,'ob-symptoms')">🍫 Cravings</div>
+          <div class="chip none-chip selected" data-value="none" onclick="toggleNoneChip(this,'ob-symptoms')">✓ None of these</div>
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content:space-between">
+        <button class="btn btn-secondary" onclick="obPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="obNext(4)">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: WELLNESS -->
+    <div class="onboarding-step" data-step="5">
+      <div class="step-indicator">Step 5 of 6</div>
+      <h2 class="onboarding-title">Sleep & Supplements 💊</h2>
+      <p class="onboarding-desc">We'll remind you about supplements and optimise your rest based on your cycle phase.</p>
+      <div class="form-group">
+        <label class="form-label">How many hours of sleep do you aim for?</label>
+        <div class="card-selector" id="ob-sleep" style="grid-template-columns:repeat(4,1fr)">
+          <div class="card-option" data-value="6" onclick="selectCard(this)">6h</div>
+          <div class="card-option selected" data-value="7" onclick="selectCard(this)">7h</div>
+          <div class="card-option" data-value="8" onclick="selectCard(this)">8h</div>
+          <div class="card-option" data-value="9" onclick="selectCard(this)">9h</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Usual wake-up time</label>
+        <input type="time" class="form-input" id="ob-wake" value="07:00" style="max-width:160px">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Are you currently taking any supplements?</label>
+        <span class="form-sublabel">Select all that apply — or None if you aren't taking any.</span>
+        <div class="chip-group" id="ob-supps">
+          <div class="chip" data-value="iron" onclick="toggleNoneChip2(this,'ob-supps')">💊 Iron</div>
+          <div class="chip" data-value="vitamin_d" onclick="toggleNoneChip2(this,'ob-supps')">☀️ Vitamin D</div>
+          <div class="chip" data-value="b12" onclick="toggleNoneChip2(this,'ob-supps')">🔵 B12</div>
+          <div class="chip" data-value="omega3" onclick="toggleNoneChip2(this,'ob-supps')">🐟 Omega-3</div>
+          <div class="chip" data-value="calcium" onclick="toggleNoneChip2(this,'ob-supps')">🦴 Calcium</div>
+          <div class="chip" data-value="magnesium" onclick="toggleNoneChip2(this,'ob-supps')">✨ Magnesium</div>
+          <div class="chip" data-value="zinc" onclick="toggleNoneChip2(this,'ob-supps')">🔶 Zinc</div>
+          <div class="chip" data-value="folate" onclick="toggleNoneChip2(this,'ob-supps')">🍃 Folate</div>
+          <div class="chip none-chip selected" data-value="none" onclick="toggleNoneChip(this,'ob-supps')">✓ None currently</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">What are your main wellness goals?</label>
+        <div class="chip-group" id="ob-wellness">
+          <div class="chip" data-value="better_sleep" onclick="toggleChip(this)">😴 Better Sleep</div>
+          <div class="chip" data-value="reduce_pms" onclick="toggleChip(this)">🌸 Reduce PMS</div>
+          <div class="chip selected" data-value="more_energy" onclick="toggleChip(this)">⚡ More Energy</div>
+          <div class="chip" data-value="hormonal_balance" onclick="toggleChip(this)">🔄 Hormonal Balance</div>
+          <div class="chip" data-value="improve_mood" onclick="toggleChip(this)">😊 Improve Mood</div>
+          <div class="chip" data-value="clear_skin" onclick="toggleChip(this)">✨ Clear Skin</div>
+        </div>
+      </div>
+      <div class="btn-group" style="justify-content:space-between">
+        <button class="btn btn-secondary" onclick="obPrev()">← Back</button>
+        <button class="btn btn-primary" onclick="obNext(5)">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 6: SUMMARY -->
+    <div class="onboarding-step" data-step="6">
+      <div class="step-indicator">Step 6 of 6</div>
+      <h2 class="onboarding-title">You're all set! 🎉</h2>
+      <p class="onboarding-desc">Here's a summary of your profile — you can change any of this in Settings.</p>
+      <div id="ob-summary" style="display:grid;gap:10px;margin-bottom:20px"></div>
+      <div class="btn-group" style="justify-content:space-between">
+        <button class="btn btn-secondary" onclick="obPrev()">← Edit</button>
+        <button class="btn btn-primary" onclick="completeOnboarding()" id="ob-complete-btn">Start My Journey 🚀</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MAIN APP SHELL
+══════════════════════════════════════════════════════ -->
+
+<div id="app-screen">
+  <!-- WEBSITE TOP NAV (shown only in website-view mode) -->
+  <nav class="website-topnav" id="website-topnav">
+    <div class="website-topnav-logo">Rhythm<span>Fit</span></div>
+    <button class="website-topnav-link active" data-page="dashboard" onclick="navTo('dashboard')">🏠 Dashboard</button>
+    <button class="website-topnav-link" data-page="cycle" onclick="navTo('cycle')">🌸 Cycle</button>
+    <button class="website-topnav-link" data-page="nutrition" onclick="navTo('nutrition')">🥗 Nutrition</button>
+    <button class="website-topnav-link" data-page="workouts" onclick="navTo('workouts')">💪 Workouts</button>
+    <button class="website-topnav-link" data-page="progress" onclick="navTo('progress')">📊 Progress</button>
+    <button class="website-topnav-link" data-page="wellness" onclick="navTo('wellness')">🌙 Wellness</button>
+    <button class="website-topnav-link" data-page="skincare" onclick="navTo('skincare')">✨ Skin</button>
+    <button class="website-topnav-link" data-page="profile" onclick="navTo('profile')">⚙️ Profile</button>
+    <div class="website-topnav-spacer"></div>
+    <div class="view-toggle" style="margin-left:12px">
+      <button class="view-toggle-btn" id="vt-app-topnav" onclick="setViewMode('app')">📱 App</button>
+      <button class="view-toggle-btn active" id="vt-web-topnav" onclick="setViewMode('website')">🖥️ Website</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;margin-left:12px">
+      <span id="topnav-streak" style="font-size:12px;font-weight:600;color:var(--warning)"></span>
+      <span id="topnav-name" style="font-size:13px;color:var(--muted)"></span>
+    </div>
+  </nav>
+
+  <div class="app-device-label">iPhone Preview · RhythmFit</div>
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-inner"><svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><circle cx="22" cy="22" r="20" stroke="#C2185B" stroke-width="1.6"/><polyline points="6,22 10,22 13,13 16,31 19,22 24,22 26,16 28,22 38,22" fill="none" stroke="#C2185B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sidebar-logo-wordmark">Rhythm<span>Fit</span></div></div>
+      </div>
+      <div class="sidebar-user">
+        <strong id="sidebar-name">—</strong>
+        <span id="sidebar-phase-badge" style="font-size:12px"></span>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-section">Main</li>
+        <li><div class="nav-link active" data-page="dashboard" onclick="navTo('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div></li>
+        <li><div class="nav-link" data-page="cycle" onclick="navTo('cycle')"><span class="nav-icon">🌸</span> Cycle Tracker</div></li>
+        <li><div class="nav-link" data-page="nutrition" onclick="navTo('nutrition')"><span class="nav-icon">🥗</span> Nutrition</div></li>
+        <li><div class="nav-link" data-page="workouts" onclick="navTo('workouts')"><span class="nav-icon">💪</span> Workouts</div></li>
+        <li class="nav-section">Track</li>
+        <li><div class="nav-link" data-page="progress" onclick="navTo('progress')"><span class="nav-icon">📊</span> Progress</div></li>
+        <li><div class="nav-link" data-page="wellness" onclick="navTo('wellness')"><span class="nav-icon">🌙</span> Wellness</div></li>
+        <li class="nav-section">Insights</li>
+        <li><div class="nav-link" data-page="skincare" onclick="navTo('skincare')"><span class="nav-icon">✨</span> Skin Intelligence</div></li>
+        <li class="nav-section">Account</li>
+        <li><div class="nav-link" data-page="profile" onclick="navTo('profile')"><span class="nav-icon">⚙️</span> Profile & Settings</div></li>
+      </ul>
+      <div class="sidebar-bottom">
+        <div class="view-toggle" style="margin-bottom:12px;width:100%">
+          <button class="view-toggle-btn" id="vt-app-sidebar" onclick="setViewMode('app')" style="flex:1;justify-content:center">📱 App</button>
+          <button class="view-toggle-btn active" id="vt-web-sidebar" onclick="setViewMode('website')" style="flex:1;justify-content:center">🖥️ Web</button>
+        </div>
+        <a onclick="doLogout()">🚪 Sign Out</a>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="main-content">
+
+      <!-- ── DASHBOARD ──────────────────────────────────── -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title" id="dash-greeting">Good morning! 👋</div>
+            <div style="font-size:12px;color:var(--muted)" id="dash-date"></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="dash-streak" style="font-size:13px;font-weight:600;color:var(--warning)"></span>
+            <div class="view-toggle" id="view-toggle-dash">
+              <button class="view-toggle-btn" id="vt-app" onclick="setViewMode('app')">📱 App</button>
+              <button class="view-toggle-btn active" id="vt-web" onclick="setViewMode('website')">🖥️ Website</button>
+            </div>
+          </div>
+        </div>
+        <div class="page-body">
+          <!-- Phase Banner -->
+          <div class="phase-banner menstrual" id="dash-phase-banner">
+            <div class="phase-title" id="dash-phase-name">Loading…</div>
+            <div class="phase-subtitle" id="dash-phase-desc"></div>
+            <div class="phase-meta">
+              <span id="dash-phase-day"></span>
+              <span id="dash-next-period"></span>
+            </div>
+          </div>
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="dash-cal-eaten">0</div>
+              <div class="stat-label">kcal eaten</div>
+              <div class="stat-sub" id="dash-cal-goal">Goal: 0 kcal</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="dash-water">0/8</div>
+              <div class="stat-label">💧 Glasses</div>
+              <div class="stat-sub">Water today</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="dash-workout-status">—</div>
+              <div class="stat-label">💪 Workout</div>
+              <div class="stat-sub" id="dash-workout-sub">Today</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="dash-sleep-val">—</div>
+              <div class="stat-label">😴 Sleep</div>
+              <div class="stat-sub">Last night (hrs)</div>
+            </div>
+          </div>
+          <!-- Quick Actions -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">Quick Actions</div></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="openModal('log-meal-modal')">🍽️ Log Meal</button>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('log-workout-modal')">💪 Log Workout</button>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('log-weight-modal')">⚖️ Log Weight</button>
+              <button class="btn btn-secondary btn-sm" onclick="logWaterQuick()">💧 +1 Glass</button>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('log-sleep-modal')">😴 Log Sleep</button>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('log-mood-modal')">😊 Log Mood</button>
+            </div>
+          </div>
+          <!-- AI Tips -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">🤖 Today's Personalised Tips</div></div>
+            <div id="dash-tips"></div>
+          </div>
+          <!-- Today's Suggested Foods -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🥗 Foods for Your Phase</div>
+              <button class="btn btn-sm btn-outline" onclick="navTo('nutrition')">See All →</button>
+            </div>
+            <div id="dash-phase-foods" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+          </div>
+          <!-- Today's Suggested Workout Preview -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💪 Today's Workout Preview</div>
+              <button class="btn btn-sm btn-outline" onclick="navTo('workouts')">Full Plan →</button>
+            </div>
+            <div id="dash-workout-preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CYCLE TRACKER ──────────────────────────────── -->
+      <div class="page" id="page-cycle">
+        <div class="page-header"><div class="page-header-title">🌸 Cycle Tracker</div></div>
+        <div class="page-body">
+          <!-- Current Phase -->
+          <div class="phase-banner menstrual" id="cycle-phase-banner">
+            <div class="phase-title" id="cycle-phase-name">—</div>
+            <div class="phase-subtitle" id="cycle-phase-desc"></div>
+            <div class="phase-meta"><span id="cycle-phase-day"></span><span id="cycle-next-period"></span></div>
+          </div>
+          <!-- Phase Detail -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">What to expect this phase</div></div>
+            <div id="cycle-phase-detail" style="font-size:14px;line-height:1.7;color:var(--muted)"></div>
+          </div>
+          <!-- Calendar -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📅 Period Calendar</div>
+              <button class="btn btn-primary btn-sm" onclick="openModal('log-period-modal')">+ Log Period</button>
+            </div>
+            <div class="inline-cal">
+              <div class="cal-nav">
+                <button type="button" class="cal-nav-btn" onclick="calPrev('cycle-cal')">‹</button>
+                <span class="cal-month-label" id="cycle-cal-label"></span>
+                <button type="button" class="cal-nav-btn" onclick="calNext('cycle-cal')">›</button>
+              </div>
+              <div class="cal-dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+              <div class="calendar-grid" id="cycle-cal-grid"></div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+              <span style="font-size:12px"><span style="background:#FEE2E2;padding:2px 8px;border-radius:4px;color:var(--danger)">■</span> Period</span>
+              <span style="font-size:12px"><span style="background:#FFF1F2;padding:2px 8px;border-radius:4px;color:#F87171">■</span> Predicted</span>
+              <span style="font-size:12px"><span style="background:#FEF3C7;padding:2px 8px;border-radius:4px;color:var(--warning)">■</span> Ovulation</span>
+            </div>
+          </div>
+          <!-- Predictions -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔮 Upcoming Predictions</div></div>
+            <div id="cycle-predictions"></div>
+          </div>
+          <!-- Symptom Logger -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📝 Today's Symptoms</div>
+              <button class="btn btn-sm btn-primary" onclick="saveSymptoms()">Save</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Cramps (0–5)</label>
+                <div class="card-selector" id="sym-cramps" style="grid-template-columns:repeat(6,1fr)">
+                  <div class="card-option selected" data-value="0" onclick="selectCard(this)">0</div>
+                  <div class="card-option" data-value="1" onclick="selectCard(this)">1</div>
+                  <div class="card-option" data-value="2" onclick="selectCard(this)">2</div>
+                  <div class="card-option" data-value="3" onclick="selectCard(this)">3</div>
+                  <div class="card-option" data-value="4" onclick="selectCard(this)">4</div>
+                  <div class="card-option" data-value="5" onclick="selectCard(this)">5</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bloating (0–5)</label>
+                <div class="card-selector" id="sym-bloating" style="grid-template-columns:repeat(6,1fr)">
+                  <div class="card-option selected" data-value="0" onclick="selectCard(this)">0</div>
+                  <div class="card-option" data-value="1" onclick="selectCard(this)">1</div>
+                  <div class="card-option" data-value="2" onclick="selectCard(this)">2</div>
+                  <div class="card-option" data-value="3" onclick="selectCard(this)">3</div>
+                  <div class="card-option" data-value="4" onclick="selectCard(this)">4</div>
+                  <div class="card-option" data-value="5" onclick="selectCard(this)">5</div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Flow Intensity</label>
+              <div class="card-selector" id="sym-flow" style="grid-template-columns:repeat(5,1fr)">
+                <div class="card-option selected" data-value="none" onclick="selectCard(this)">None</div>
+                <div class="card-option" data-value="spotting" onclick="selectCard(this)">Spotting</div>
+                <div class="card-option" data-value="light" onclick="selectCard(this)">Light</div>
+                <div class="card-option" data-value="medium" onclick="selectCard(this)">Medium</div>
+                <div class="card-option" data-value="heavy" onclick="selectCard(this)">Heavy</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mood</label>
+              <div class="card-selector" id="sym-mood" style="grid-template-columns:repeat(5,1fr)">
+                <div class="card-option" data-value="1" onclick="selectCard(this)">😢</div>
+                <div class="card-option" data-value="2" onclick="selectCard(this)">😞</div>
+                <div class="card-option selected" data-value="3" onclick="selectCard(this)">😐</div>
+                <div class="card-option" data-value="4" onclick="selectCard(this)">🙂</div>
+                <div class="card-option" data-value="5" onclick="selectCard(this)">😄</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <textarea class="form-input" id="sym-notes" rows="2" placeholder="How are you feeling today?"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── NUTRITION ──────────────────────────────────── -->
+      <div class="page" id="page-nutrition">
+        <div class="page-header"><div class="page-header-title">🥗 Nutrition</div><div id="nutrition-date" style="font-size:13px;color:var(--muted)"></div></div>
+        <div class="page-body">
+          <!-- Calorie Ring + Macros -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">Today's Summary</div><div id="nutr-phase-note" style="font-size:12px;color:var(--primary);font-weight:600"></div></div>
+            <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+              <div style="position:relative;width:110px;height:110px;flex-shrink:0">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="44" fill="none" stroke="#F1F5F9" stroke-width="11"/>
+                  <circle cx="55" cy="55" r="44" fill="none" stroke="var(--primary)" stroke-width="11" stroke-linecap="round"
+                    stroke-dasharray="276.5" stroke-dashoffset="276.5" id="cal-ring" transform="rotate(-90 55 55)" style="transition:stroke-dashoffset .6s"/>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
+                  <div style="font-size:18px;font-weight:800;line-height:1;color:var(--text)" id="nutr-cal-eaten">0</div>
+                  <div style="font-size:10px;color:var(--muted);line-height:1">of <span id="nutr-cal-goal">0</span></div>
+                  <div style="font-size:10px;color:var(--muted);line-height:1">kcal</div>
+                </div>
+              </div>
+              <div style="flex:1;min-width:200px">
+                <div class="macro-row" style="margin-bottom:16px">
+                  <div class="macro-item"><div class="macro-label">PROTEIN</div><div class="macro-value macro-protein"><span id="nutr-protein">0</span>g</div></div>
+                  <div class="macro-item"><div class="macro-label">CARBS</div><div class="macro-value macro-carbs"><span id="nutr-carbs">0</span>g</div></div>
+                  <div class="macro-item"><div class="macro-label">FAT</div><div class="macro-value macro-fat"><span id="nutr-fat">0</span>g</div></div>
+                  <div class="macro-item"><div class="macro-label">FIBER</div><div class="macro-value macro-fiber"><span id="nutr-fiber">0</span>g</div></div>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Progress</div>
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" id="nutr-cal-bar" style="width:0%"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px">
+                  <span>0</span><span id="nutr-remaining">—</span><span id="nutr-cal-goal2">—</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- Micronutrients -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔬 Micronutrients Today</div><div style="font-size:12px;color:var(--muted)" id="nutr-micro-phase"></div></div>
+            <table class="micro-table" id="micro-table">
+              <tr><td class="micro-name">Loading…</td><td class="micro-val"></td><td class="micro-bar-cell"></td></tr>
+            </table>
+          </div>
+          <!-- Food Search + Log -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">➕ Log Food</div></div>
+            <div class="form-row" style="margin-bottom:12px">
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">Meal</label>
+                <select class="form-input" id="food-meal-select">
+                  <option value="breakfast">🌅 Breakfast</option>
+                  <option value="morning_snack">🍎 Morning Snack</option>
+                  <option value="lunch" selected>☀️ Lunch</option>
+                  <option value="evening_snack">🫐 Evening Snack</option>
+                  <option value="dinner">🌙 Dinner</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">Servings</label>
+                <input type="number" class="form-input" id="food-servings" value="1" min="0.25" step="0.25">
+              </div>
+            </div>
+            <div class="search-wrap">
+              <label class="form-label">Search food (powered by Open Food Facts)</label>
+              <input type="text" class="form-input" id="food-search-input" placeholder="Type a food name e.g. 'spinach', 'rajma', 'banana'…" oninput="searchFood(this.value)" autocomplete="off">
+              <div class="search-results" id="food-search-results"></div>
+            </div>
+            <div id="food-selected-preview" style="display:none;margin-top:12px;padding:12px;background:var(--bg);border-radius:10px">
+              <div style="font-weight:600" id="food-preview-name">—</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px" id="food-preview-macros">—</div>
+              <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="addSelectedFood()">+ Add to Log</button>
+            </div>
+          </div>
+          <!-- Food Log by Meal -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">📋 Today's Food Log</div></div>
+            <div id="food-log-container"></div>
+          </div>
+          <!-- Phase Food Suggestions -->
+          <div class="card">
+            <div class="card-header"><div class="card-title" id="nutr-suggestions-title">🌸 Phase Food Suggestions</div></div>
+            <div id="nutr-phase-suggestions"></div>
+          </div>
+          <!-- 7-Day Calorie Summary -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📊 Weekly Calorie Summary</div>
+                <div style="font-size:12px;color:var(--muted)" id="nutr-weekly-label"></div>
+              </div>
+            </div>
+            <canvas id="nutr-weekly-chart" height="140"></canvas>
+            <div id="nutr-weekly-empty" class="empty-state" style="display:none"><div class="empty-state-icon">📊</div><div class="empty-state-text">Log meals to see your weekly calorie summary</div></div>
+            <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)"><span style="width:12px;height:12px;border-radius:3px;background:#E53935;display:inline-block"></span>Consumed</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)"><span style="width:12px;height:12px;border-radius:3px;background:#43A047;display:inline-block"></span>Burned (workout)</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)"><span style="width:12px;height:4px;border-radius:3px;background:#F59E0B;display:inline-block"></span>Goal</div>
+            </div>
+          </div>
+          <!-- Water -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💧 Water Intake</div>
+              <button class="btn btn-xs btn-secondary" onclick="resetWater()">Reset</button>
+            </div>
+            <div class="water-glasses" id="water-glasses-track"></div>
+            <div style="font-size:13px;color:var(--muted);margin-top:8px"><span id="water-count">0</span> / 8 glasses today</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── WORKOUTS ────────────────────────────────────── -->
+      <div class="page" id="page-workouts">
+        <div class="page-header"><div class="page-header-title">💪 Workouts</div></div>
+        <div class="page-body">
+          <!-- Phase Recommendation -->
+          <div class="card" id="workout-phase-card">
+            <div id="workout-phase-note" style="font-size:14px;font-weight:600;margin-bottom:8px"></div>
+            <div id="workout-phase-reason" style="font-size:13px;color:var(--muted)"></div>
+          </div>
+          <!-- AI Suggestions Banner -->
+          <div class="card" style="background:linear-gradient(135deg,var(--primary-light),#fff);border:1.5px solid var(--accent)">
+            <div class="card-header" style="margin-bottom:8px">
+              <div class="card-title">🤖 AI Exercise Suggestions</div>
+              <span style="font-size:12px;color:var(--primary);font-weight:600" id="workout-ai-phase-label"></span>
+            </div>
+            <div id="workout-ai-suggestions" style="font-size:13px;color:var(--muted)"></div>
+          </div>
+          <!-- Workout Type Tabs -->
+          <div class="card" style="padding:0;overflow:hidden">
+            <div id="workout-type-tabs" style="display:flex;border-bottom:1px solid var(--border);overflow-x:auto"></div>
+            <div style="padding:16px" id="workout-exercises-container"></div>
+          </div>
+          <!-- Log Workout Button -->
+          <div style="text-align:center;margin:16px 0">
+            <button class="btn btn-primary" onclick="markWorkoutComplete()">✅ Mark Today's Workout Complete</button>
+          </div>
+          <!-- Workout History -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">📅 Workout History</div></div>
+            <div id="workout-history-list"></div>
+          </div>
+          <!-- Fitness Level Progress -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">📈 Fitness Level Progress</div></div>
+            <div id="fitness-level-display"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROGRESS ────────────────────────────────────── -->
+      <div class="page" id="page-progress">
+        <div class="page-header">
+          <div class="page-header-title">📊 Progress</div>
+          <button class="btn btn-primary btn-sm" onclick="openModal('log-weight-modal')">+ Log Weight</button>
+        </div>
+        <div class="page-body">
+          <!-- Weight Chart -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⚖️ Weight History</div>
+                <div style="font-size:12px;color:var(--muted)" id="weight-change-label"></div>
+              </div>
+            </div>
+            <canvas id="weight-chart" height="160"></canvas>
+            <div id="weight-chart-empty" class="empty-state" style="display:none"><div class="empty-state-icon">⚖️</div><div class="empty-state-text">Log your weight to see your progress chart</div></div>
+          </div>
+          <!-- BMI -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">📐 BMI</div></div>
+            <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+              <canvas id="bmi-gauge" width="200" height="110"></canvas>
+              <div>
+                <div style="font-size:32px;font-weight:700;color:var(--primary)" id="bmi-value">—</div>
+                <div style="font-size:14px;font-weight:600" id="bmi-category">—</div>
+                <div style="font-size:13px;color:var(--muted);margin-top:4px" id="bmi-range">—</div>
+              </div>
+            </div>
+          </div>
+          <!-- Calorie Trend -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">🍽️ Calories Consumed (7 days)</div></div>
+            <canvas id="calorie-chart" height="160"></canvas>
+            <div id="calorie-chart-empty" class="empty-state" style="display:none"><div class="empty-state-icon">🍽️</div><div class="empty-state-text">Log meals to see your calorie trend</div></div>
+          </div>
+          <!-- Workout Calories Burned -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🔥 Workout Calories Burned (7 days)</div>
+                <div style="font-size:12px;color:var(--muted)" id="workout-cal-label"></div>
+              </div>
+            </div>
+            <canvas id="workout-cal-chart" height="160"></canvas>
+            <div id="workout-cal-chart-empty" class="empty-state" style="display:none"><div class="empty-state-icon">🔥</div><div class="empty-state-text">Complete workouts to see calories burned here</div></div>
+          </div>
+          <!-- Measurements -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📏 Body Measurements</div>
+              <button class="btn btn-primary btn-sm" onclick="openModal('measurements-modal')">+ Log</button>
+            </div>
+            <div id="measurements-display"></div>
+          </div>
+          <!-- Workout Stats -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">🏆 Workout Stats</div></div>
+            <div id="workout-stats-display" class="stats-grid" style="grid-template-columns:repeat(2,1fr)"></div>
+          </div>
+          <!-- Progress Photos -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📸 Progress Photos</div>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer">
+                + Add Photo
+                <input type="file" accept="image/*" style="display:none" onchange="addProgressPhoto(this)">
+              </label>
+            </div>
+            <div class="photo-grid" id="progress-photo-grid"></div>
+            <div id="photo-empty" class="empty-state" style="display:none"><div class="empty-state-icon">📸</div><div class="empty-state-text">Add progress photos to track your transformation</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── WELLNESS ────────────────────────────────────── -->
+      <div class="page" id="page-wellness">
+        <div class="page-header"><div class="page-header-title">🌙 Wellness</div></div>
+        <div class="page-body">
+          <!-- Sleep -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">😴 Sleep Tracker</div>
+              <button class="btn btn-primary btn-sm" onclick="openModal('log-sleep-modal')">+ Log Sleep</button>
+            </div>
+            <canvas id="sleep-chart" height="120"></canvas>
+            <div id="sleep-chart-empty" class="empty-state" style="display:none"><div class="empty-state-icon">😴</div><div class="empty-state-text">Log sleep to see your patterns</div></div>
+            <div id="sleep-tips" style="margin-top:12px"></div>
+          </div>
+          <!-- Mood Journal -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">😊 Mood Journal</div>
+              <button class="btn btn-primary btn-sm" onclick="openModal('log-mood-modal')">+ Log Mood</button>
+            </div>
+            <canvas id="mood-chart" height="100"></canvas>
+            <div id="mood-chart-empty" class="empty-state" style="display:none"><div class="empty-state-icon">😊</div><div class="empty-state-text">Log your mood to track patterns</div></div>
+            <div id="mood-history" style="margin-top:12px"></div>
+          </div>
+          <!-- Supplements -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">💊 Supplement Tracker</div></div>
+            <div id="supplement-list"></div>
+            <div class="card" style="margin-top:16px;background:var(--primary-light)">
+              <div class="card-title" style="margin-bottom:8px">Phase Recommendation</div>
+              <div id="supplement-phase-rec" style="font-size:13px;color:var(--muted)"></div>
+            </div>
+          </div>
+          <!-- Stress -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧘 Stress & Recovery</div>
+              <button class="btn btn-primary btn-sm" onclick="saveStress()">Save</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stress level today (1 = calm, 5 = very stressed)</label>
+              <div class="card-selector" id="stress-selector" style="grid-template-columns:repeat(5,1fr)">
+                <div class="card-option selected" data-value="1" onclick="selectCard(this)">1 😌</div>
+                <div class="card-option" data-value="2" onclick="selectCard(this)">2 🙂</div>
+                <div class="card-option" data-value="3" onclick="selectCard(this)">3 😐</div>
+                <div class="card-option" data-value="4" onclick="selectCard(this)">4 😟</div>
+                <div class="card-option" data-value="5" onclick="selectCard(this)">5 😰</div>
+              </div>
+            </div>
+            <div id="stress-recovery-tips" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE ─────────────────────────────────────── -->
+      <div class="page" id="page-profile">
+        <div class="page-header"><div class="page-header-title">⚙️ Profile & Settings</div></div>
+        <div class="page-body">
+          <!-- Profile Card -->
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+              <div id="profile-avatar" style="width:64px;height:64px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:white;flex-shrink:0"></div>
+              <div>
+                <div style="font-size:18px;font-weight:700" id="profile-name-display">—</div>
+                <div style="font-size:13px;color:var(--muted)" id="profile-stats-display">—</div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="openEditProfile()">✏️ Edit</button>
+            </div>
+            <div id="profile-summary-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+          </div>
+          <!-- Edit Profile Form (hidden by default) -->
+          <div class="card" id="edit-profile-form" style="display:none">
+            <div class="card-header">
+              <div class="card-title">Edit Profile</div>
+              <button class="btn btn-xs btn-secondary" onclick="closeEditProfile()">✕ Cancel</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" id="ep-name"></div>
+              <div class="form-group"><label class="form-label">Date of Birth</label><input type="date" class="form-input" id="ep-dob"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Weight (lbs)</label><input type="number" class="form-input" id="ep-weight"></div>
+              <div class="form-group"><label class="form-label">Height (cm)</label><input type="number" class="form-input" id="ep-height"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Goal</label>
+              <select class="form-input" id="ep-goal">
+                <option value="weight_loss">Weight Loss</option>
+                <option value="muscle_gain">Muscle Gain</option>
+                <option value="maintenance">Maintenance & Wellness</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Activity Level</label>
+              <select class="form-input" id="ep-activity">
+                <option value="sedentary">Sedentary</option>
+                <option value="light">Lightly Active</option>
+                <option value="moderate">Moderately Active</option>
+                <option value="active">Very Active</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fitness Level</label>
+              <select class="form-input" id="ep-fitness">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cycle Length (days)</label>
+              <div class="stepper">
+                <button type="button" onclick="stepperAdj('ep-cycle-len',-1,21,45)">−</button>
+                <input type="number" id="ep-cycle-len" value="28" readonly>
+                <span class="stepper-label">days</span>
+                <button type="button" onclick="stepperAdj('ep-cycle-len',1,21,45)">+</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Period Start Date</label>
+              <input type="date" class="form-input" id="ep-last-period">
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+              <button class="btn btn-secondary" onclick="closeEditProfile()">Cancel</button>
+            </div>
+          </div>
+          <!-- Exercise Preferences -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💪 Exercise Preferences</div>
+              <button class="btn btn-xs btn-outline" onclick="openModal('edit-exercise-prefs-modal')">Edit</button>
+            </div>
+            <div id="exercise-prefs-display"></div>
+          </div>
+          <!-- AI Coach -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">✨ AI Coach Setup</div></div>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6">The app uses whichever key you save first — Groq is recommended as it works everywhere instantly for free.</p>
+
+            <!-- Groq (most reliable free option) -->
+            <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:12px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                <span style="font-size:13px;font-weight:700;color:#15803d">⚡ Groq — Free &amp; Instant (Best Option)</span>
+              </div>
+              <p style="font-size:12px;color:#166534;margin-bottom:10px;line-height:1.6">14,400 free requests/day. No credit card, no regional restrictions. Works everywhere.</p>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="password" class="form-input" id="groq-key-input" placeholder="gsk_…" style="flex:1;font-family:monospace;font-size:12px">
+                <button class="btn btn-primary btn-sm" onclick="saveGroqKey()">Save</button>
+              </div>
+              <div style="margin-top:8px;font-size:12px">
+                <a href="https://console.groq.com/keys" target="_blank" style="color:#15803d;font-weight:600">Get free key at console.groq.com → (sign up, then API Keys → Create)</a>
+              </div>
+              <div id="groq-key-status" style="font-size:12px;margin-top:6px;color:#166534"></div>
+            </div>
+
+            <!-- Gemini -->
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px">
+              <div style="font-size:13px;font-weight:700;margin-bottom:4px">🆓 Google Gemini — Free (may have regional limits)</div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.6">Free via Google AI Studio. If you get 429 errors, your region may require billing — use Groq instead.</p>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="password" class="form-input" id="gemini-key-input" placeholder="AIza…" style="flex:1;font-family:monospace;font-size:12px">
+                <button class="btn btn-secondary btn-sm" onclick="saveGeminiKey()">Save</button>
+              </div>
+              <div id="gemini-key-status" style="font-size:12px;margin-top:6px;color:var(--muted)"></div>
+            </div>
+
+            <!-- Anthropic (paid) -->
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px">
+              <div style="font-size:13px;font-weight:700;margin-bottom:4px">Anthropic Claude — Paid credits required</div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.6">Claude Pro subscription does not include API access. Needs separate billing at console.anthropic.com.</p>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="password" class="form-input" id="anthropic-key-input" placeholder="sk-ant-…" style="flex:1;font-family:monospace;font-size:12px">
+                <button class="btn btn-secondary btn-sm" onclick="saveAnthropicKey()">Save</button>
+              </div>
+              <div id="ai-key-status" style="font-size:12px;margin-top:6px;color:var(--muted)"></div>
+            </div>
+          </div>
+          <!-- Data -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">🗄️ Data</div></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" onclick="exportData()">📤 Export JSON</button>
+              <button class="btn btn-secondary btn-sm" onclick="seedDummyData()" title="Fill the past 7 days with sample food, workout, sleep and mood data so charts have something to show">🌱 Seed Demo Data</button>
+              <button class="btn btn-danger btn-sm" onclick="confirmReset()">🗑️ Reset All Data</button>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:8px">Seed Demo Data fills the past 7 days with realistic sample logs so all charts show data.</div>
+          </div>
+        </div>
+      </div>
+      <!-- ── SKINCARE INTELLIGENCE ─────────────────────────── -->
+      <div class="page" id="page-skincare">
+        <div class="page-header"><div class="page-header-title">✨ Skin Intelligence</div></div>
+        <div class="page-body" id="skincare-body">
+
+          <!-- PHASE SKIN BANNER -->
+          <div class="skin-phase-banner" id="skin-phase-banner"></div>
+
+          <!-- SCAN SECTION -->
+          <div class="card skin-scan-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📸 Skin Scan</div>
+                <div style="font-size:12px;color:var(--muted)">AI analysis powered by your cycle phase + workout data</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="triggerSkinScan()">Scan Now</button>
+            </div>
+            <input type="file" id="skin-photo-input" accept="image/*" capture="user" style="display:none" onchange="handleSkinPhoto(this)">
+            <div id="skin-scan-area" class="skin-scan-area">
+              <div class="skin-scan-placeholder" id="skin-scan-placeholder">
+                <div class="skin-scan-icon">📷</div>
+                <div style="font-weight:600;margin-bottom:4px">Take or upload a selfie</div>
+                <div style="font-size:12px;color:var(--muted)">Front-facing, good lighting, no filter</div>
+                <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="triggerSkinScan()">Choose Photo</button>
+              </div>
+              <div id="skin-preview-wrap" style="display:none">
+                <img id="skin-preview-img" style="width:100%;max-width:320px;border-radius:16px;display:block;margin:0 auto">
+                <div style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center">
+                  <button class="btn btn-primary" onclick="runSkinAnalysis()">🔍 Analyse Skin</button>
+                  <button class="btn btn-outline" onclick="resetSkinScan()">✕ Retake</button>
+                </div>
+              </div>
+            </div>
+            <!-- Analysis results -->
+            <div id="skin-analysis-result" style="display:none"></div>
+            <div id="skin-analysis-loading" style="display:none;text-align:center;padding:24px">
+              <div class="skin-spinner"></div>
+              <div style="margin-top:12px;font-size:13px;color:var(--muted)">Analysing your skin with AI…</div>
+            </div>
+          </div>
+
+          <!-- MY PRODUCTS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧴 My Products</div>
+              <button class="btn btn-primary btn-sm" onclick="openAddProduct()">+ Add</button>
+            </div>
+            <div id="skin-products-list"><div style="font-size:13px;color:var(--muted);padding:8px 0">No products added yet. Add what you currently use.</div></div>
+          </div>
+
+          <!-- WEEKLY ROUTINE -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📋 Your Personalized Routine</div>
+                <div style="font-size:12px;color:var(--muted)" id="routine-phase-label">Based on your current cycle phase</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="generateSkincareRoutine()">↻ Refresh</button>
+            </div>
+            <div id="skin-routine-content"><div style="font-size:13px;color:var(--muted);padding:8px 0">Scan your skin or add products to get a personalized routine.</div></div>
+          </div>
+
+          <!-- SKIN DIARY -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">📅 Skin Diary</div></div>
+            <div id="skin-diary-list"><div style="font-size:13px;color:var(--muted);padding:8px 0">Your scan history will appear here.</div></div>
+          </div>
+
+          <!-- DISCLAIMER -->
+          <div style="font-size:11px;color:var(--muted);text-align:center;padding:8px;line-height:1.6">
+            ⚠️ For informational purposes only. Not a substitute for professional dermatological advice.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MOBILE NAV — lives inside main-content so it stays inside the phone frame in app view -->
+      <div class="mobile-nav">
+        <div class="mobile-nav-item active" onclick="navTo('dashboard')"><span class="nav-icon">🏠</span>Home</div>
+        <div class="mobile-nav-item" onclick="navTo('cycle')"><span class="nav-icon">🌸</span>Cycle</div>
+        <div class="mobile-nav-item" onclick="navTo('nutrition')"><span class="nav-icon">🥗</span>Food</div>
+        <div class="mobile-nav-item" onclick="navTo('workouts')"><span class="nav-icon">💪</span>Workout</div>
+        <div class="mobile-nav-item" onclick="navTo('progress')"><span class="nav-icon">📊</span>Progress</div>
+        <div class="mobile-nav-item" onclick="navTo('wellness')"><span class="nav-icon">🌙</span>Wellness</div>
+        <div class="mobile-nav-item" onclick="navTo('skincare')"><span class="nav-icon">✨</span>Skin</div>
+        <div class="mobile-nav-item" onclick="navTo('profile')"><span class="nav-icon">⚙️</span>Profile</div>
+      </div>
+
+      <!-- ── AI CHAT FAB + PANEL ───────────────────────────── -->
+      <button id="ai-chat-fab" onclick="toggleAIChat()" title="Ask your AI coach">✨</button>
+
+      <div id="ai-chat-panel">
+        <div class="ai-chat-header">
+          <div class="ai-chat-avatar">🌸</div>
+          <div class="ai-chat-header-text">
+            <div class="ai-chat-header-name">RhythmFit AI Coach</div>
+            <div class="ai-chat-header-sub" id="ai-chat-phase-label">Personalised to your cycle</div>
+          </div>
+          <button class="ai-chat-close" onclick="toggleAIChat()">×</button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages">
+          <div class="ai-msg bot">Hi! 👋 I'm your personal health coach. Ask me anything about your cycle, nutrition, workouts, or how you're feeling today.</div>
+        </div>
+        <div class="ai-chat-suggestions" id="ai-chat-suggestions">
+          <button class="ai-chat-suggestion" onclick="aiChatSend('What should I eat today for my phase?')">🥗 Phase foods</button>
+          <button class="ai-chat-suggestion" onclick="aiChatSend('What workout is best for me today?')">💪 Best workout today</button>
+          <button class="ai-chat-suggestion" onclick="aiChatSend('I feel bloated and tired, what helps?')">😓 I feel tired</button>
+          <button class="ai-chat-suggestion" onclick="aiChatSend('How can I reduce PMS symptoms?')">🌙 Reduce PMS</button>
+        </div>
+        <div class="ai-chat-input-row">
+          <textarea id="ai-chat-input" rows="1" placeholder="Ask your coach anything…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();aiChatSend()}"></textarea>
+          <button id="ai-chat-send" onclick="aiChatSend()">➤</button>
+        </div>
+      </div>
+
+      <!-- App-mode view toggle — sticky bar at very top of phone, always visible -->
+      <div id="app-view-toggle" style="display:none;position:absolute;top:0;left:0;right:0;z-index:9000;pointer-events:none">
+        <div style="
+          display:flex;justify-content:flex-end;align-items:center;
+          padding:14px 14px 0;pointer-events:none;
+        ">
+          <button onclick="setViewMode('website')" style="
+            pointer-events:all;
+            background:rgba(194,24,91,.88);color:white;border:none;
+            border-radius:14px;padding:5px 11px;font-size:10px;font-weight:700;
+            cursor:pointer;box-shadow:0 2px 10px rgba(194,24,91,.5);
+            letter-spacing:.04em;line-height:1;
+          ">🖥️ Web</button>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /app-layout -->
+</div><!-- /app-screen -->
+
+<!-- ══════════════════════════════════════════════════════
+
+<!-- ══════════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="log-meal-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">🍽️ Log Meal</span><button class="modal-close" onclick="closeModal('log-meal-modal')">×</button></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Go to the <strong>Nutrition</strong> page for the full food search and logging experience.</p>
+    <button class="btn btn-primary w-full" onclick="closeModal('log-meal-modal');navTo('nutrition')">Go to Nutrition →</button>
+  </div>
+</div>
+
+<!-- ══ WORKOUT PLAYER MODAL ══ -->
+<div id="workout-player-overlay" style="display:none;position:fixed;inset:0;background:#0D0D0D;z-index:9999;flex-direction:column;color:white;font-family:'Inter',sans-serif">
+  <!-- Header bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.1)">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div id="wp-workout-name" style="font-size:15px;font-weight:700"></div>
+        <div id="wp-round-badge" style="display:none;background:rgba(194,24,91,.35);border:1px solid rgba(194,24,91,.6);border-radius:99px;padding:2px 10px;font-size:11px;font-weight:700;color:rgba(255,255,255,.9)"></div>
+      </div>
+      <div id="wp-progress-text" style="font-size:12px;color:rgba(255,255,255,.6);margin-top:2px"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div style="font-size:13px;color:rgba(255,255,255,.7)">🔥 <span id="wp-calories-burned">0</span> kcal</div>
+      <button onclick="endWorkoutEarly()" style="background:rgba(255,255,255,.1);border:none;color:white;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px">✕ End</button>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div style="height:4px;background:rgba(255,255,255,.1)"><div id="wp-progress-bar" style="height:100%;background:var(--primary);transition:width .5s;width:0%"></div></div>
+
+  <!-- Main content area -->
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:hidden">
+
+    <!-- REST SCREEN -->
+    <div id="wp-rest-screen" style="display:none">
+      <div style="font-size:56px;margin-bottom:12px">😮‍💨</div>
+      <div style="font-size:22px;font-weight:700;margin-bottom:8px">Rest Time</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.6);margin-bottom:24px">Next: <span id="wp-next-exercise-name"></span></div>
+      <div id="wp-rest-timer-display" style="font-size:72px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums"></div>
+      <button onclick="skipRest()" style="margin-top:20px;background:rgba(255,255,255,.15);border:none;color:white;border-radius:10px;padding:10px 24px;cursor:pointer;font-size:14px;font-weight:600">Skip Rest →</button>
+    </div>
+
+    <!-- EXERCISE SCREEN -->
+    <div id="wp-exercise-screen" style="display:none;width:100%;max-width:520px;position:relative">
+
+      <!-- 3-2-1 Countdown overlay -->
+      <div id="wp-countdown-overlay" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,.85);z-index:10;align-items:center;justify-content:center;flex-direction:column;border-radius:16px">
+        <div id="wp-countdown-num" style="font-size:100px;font-weight:900;color:var(--accent);line-height:1">3</div>
+        <div style="font-size:16px;color:rgba(255,255,255,.7);margin-top:8px">Get ready!</div>
+      </div>
+
+      <!-- Figure + info side by side on wider screens -->
+      <div style="display:flex;gap:20px;align-items:center;justify-content:center;margin-bottom:16px;flex-wrap:wrap">
+        <!-- Human figure animation -->
+        <div id="wp-figure-container" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;min-height:230px;min-width:220px"></div>
+        <!-- Exercise info -->
+        <div style="flex:1;min-width:160px;text-align:left">
+          <div id="wp-exercise-name" style="font-size:20px;font-weight:700;margin-bottom:4px;line-height:1.2"></div>
+          <div id="wp-muscle-group" style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em"></div>
+          <div id="wp-instructions" style="font-size:12px;color:rgba(255,255,255,.7);line-height:1.6"></div>
+        </div>
+      </div>
+
+      <!-- BIG rep counter in centre -->
+      <div style="display:flex;gap:12px;justify-content:center;align-items:stretch;margin-bottom:16px">
+        <div style="background:rgba(255,255,255,.06);border-radius:14px;padding:10px 16px;text-align:center;min-width:80px">
+          <div id="wp-current-set" style="font-size:20px;font-weight:700;color:var(--accent)">1/3</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;text-transform:uppercase">SET</div>
+        </div>
+        <!-- Main rep counter -->
+        <div style="background:linear-gradient(135deg,var(--primary),#06b6d4);border-radius:14px;padding:14px 24px;text-align:center;flex:1;box-shadow:0 4px 20px rgba(13,148,136,.4)">
+          <div id="wp-rep-counter" style="font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1">0/12</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;text-transform:uppercase;letter-spacing:.08em">REPS</div>
+          <!-- Rep progress bar -->
+          <div style="height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:8px"><div id="wp-rep-bar" style="height:100%;background:white;border-radius:2px;transition:width .3s;width:0%"></div></div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:14px;padding:10px 16px;text-align:center;min-width:80px">
+          <div id="wp-elapsed-display" style="font-size:20px;font-weight:700;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums">0:00</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;text-transform:uppercase">TIME</div>
+        </div>
+      </div>
+
+      <!-- Weight & reps adjust -->
+      <div id="wp-weight-controls" style="display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:7px">
+          <span style="font-size:11px;color:rgba(255,255,255,.6)">⚖️ Weight</span>
+          <button onclick="adjustWeight(-5)" style="background:rgba(255,255,255,.15);border:none;color:white;width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:14px;font-weight:700;line-height:1">−</button>
+          <span id="wp-weight-val" style="font-size:13px;font-weight:600;min-width:46px;text-align:center">BW</span>
+          <button onclick="adjustWeight(5)" style="background:rgba(255,255,255,.15);border:none;color:white;width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:14px;font-weight:700;line-height:1">+</button>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:7px">
+          <span style="font-size:11px;color:rgba(255,255,255,.6)">🔢 Target</span>
+          <button onclick="adjustReps(-1)" style="background:rgba(255,255,255,.15);border:none;color:white;width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:14px;font-weight:700;line-height:1">−</button>
+          <span id="wp-reps-val" style="font-size:13px;font-weight:600;min-width:26px;text-align:center">12</span>
+          <button onclick="adjustReps(1)" style="background:rgba(255,255,255,.15);border:none;color:white;width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:14px;font-weight:700;line-height:1">+</button>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button onclick="pauseResumeWorkout()" id="wp-pause-btn" style="background:rgba(255,255,255,.15);border:none;color:white;border-radius:12px;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:600">⏸ Pause</button>
+        <button onclick="markSetDoneEarly()" style="background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:white;border-radius:12px;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:600">✓ Done Early</button>
+        <button onclick="skipExercise()" style="background:rgba(255,255,255,.08);border:none;color:white;border-radius:12px;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:600">Skip ›</button>
+        <button onclick="watchExerciseDemo()" style="background:rgba(255,82,82,.25);border:1.5px solid rgba(255,82,82,.5);color:white;border-radius:12px;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:600">▶ Watch Demo</button>
+      </div>
+    </div>
+
+    <!-- COMPLETE SCREEN -->
+    <div id="wp-complete-screen" style="display:none">
+      <div style="font-size:64px;margin-bottom:16px">🎉</div>
+      <div style="font-size:26px;font-weight:700;margin-bottom:8px">Workout Complete!</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.6);margin-bottom:24px">Amazing work!</div>
+      <div style="display:flex;gap:16px;justify-content:center;margin-bottom:28px">
+        <div style="background:rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;text-align:center">
+          <div id="wp-final-kcal" style="font-size:28px;font-weight:700;color:var(--accent)">0</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px">KCAL BURNED</div>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;text-align:center">
+          <div id="wp-final-exercises" style="font-size:28px;font-weight:700;color:var(--success)">0</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px">EXERCISES</div>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;text-align:center">
+          <div id="wp-final-time" style="font-size:28px;font-weight:700;color:var(--warning)">0</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px">MINUTES</div>
+        </div>
+      </div>
+      <button onclick="saveAndClosePlayer()" style="background:var(--primary);border:none;color:white;border-radius:12px;padding:14px 36px;cursor:pointer;font-size:15px;font-weight:700;width:100%;max-width:280px">💾 Save & Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Human Figure Exercise Animations -->
+<style>
+/* Crossfade between pose A and pose B */
+@keyframes hf-posA{0%,35%{opacity:1}65%,100%{opacity:0}}
+@keyframes hf-posB{0%,35%{opacity:0}65%,100%{opacity:1}}
+/* Loading spinner */
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 3-2-1 countdown pulse */
+@keyframes cdpulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.8}100%{transform:scale(1);opacity:1}}
+#wp-countdown-num{animation:cdpulse .7s ease-in-out}
+</style>
+
+<!-- LOG WORKOUT MODAL -->
+<div class="modal-overlay" id="log-workout-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">💪 Log Workout</span><button class="modal-close" onclick="closeModal('log-workout-modal')">×</button></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Go to the <strong>Workouts</strong> page to log exercises with weights and sets.</p>
+    <button class="btn btn-primary w-full" onclick="closeModal('log-workout-modal');navTo('workouts')">Go to Workouts →</button>
+  </div>
+</div>
+
+<!-- LOG WEIGHT MODAL -->
+<div class="modal-overlay" id="log-weight-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">⚖️ Log Weight</span><button class="modal-close" onclick="closeModal('log-weight-modal')">×</button></div>
+    <div class="form-group">
+      <label class="form-label">Today's Weight (lbs)</label>
+      <input type="number" class="form-input" id="weight-input-modal" placeholder="e.g. 62.5" step="0.1" min="20" max="300">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-input" id="weight-date-modal">
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveWeight()">Save</button>
+      <button class="btn btn-secondary" onclick="closeModal('log-weight-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOG SLEEP MODAL -->
+<div class="modal-overlay" id="log-sleep-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">😴 Log Sleep</span><button class="modal-close" onclick="closeModal('log-sleep-modal')">×</button></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Bedtime</label><input type="time" class="form-input" id="sleep-bed" value="22:30"></div>
+      <div class="form-group"><label class="form-label">Wake Time</label><input type="time" class="form-input" id="sleep-wake" value="06:30"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Sleep Quality</label>
+      <div class="card-selector" id="sleep-quality-sel" style="grid-template-columns:repeat(5,1fr)">
+        <div class="card-option" data-value="1" onclick="selectCard(this)">😩 1</div>
+        <div class="card-option" data-value="2" onclick="selectCard(this)">😪 2</div>
+        <div class="card-option selected" data-value="3" onclick="selectCard(this)">😴 3</div>
+        <div class="card-option" data-value="4" onclick="selectCard(this)">😊 4</div>
+        <div class="card-option" data-value="5" onclick="selectCard(this)">🤩 5</div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Notes (optional)</label><input type="text" class="form-input" id="sleep-notes" placeholder="Any disturbances?"></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveSleep()">Save</button>
+      <button class="btn btn-secondary" onclick="closeModal('log-sleep-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOG MOOD MODAL -->
+<div class="modal-overlay" id="log-mood-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">😊 Log Mood</span><button class="modal-close" onclick="closeModal('log-mood-modal')">×</button></div>
+    <div class="form-group">
+      <label class="form-label">How are you feeling today?</label>
+      <div class="card-selector" id="mood-sel" style="grid-template-columns:repeat(5,1fr)">
+        <div class="card-option" data-value="1" onclick="selectCard(this)">😢<br>Very Low</div>
+        <div class="card-option" data-value="2" onclick="selectCard(this)">😞<br>Low</div>
+        <div class="card-option selected" data-value="3" onclick="selectCard(this)">😐<br>Neutral</div>
+        <div class="card-option" data-value="4" onclick="selectCard(this)">🙂<br>Good</div>
+        <div class="card-option" data-value="5" onclick="selectCard(this)">😄<br>Great</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Energy Level (1–5)</label>
+      <div class="card-selector" id="energy-sel" style="grid-template-columns:repeat(5,1fr)">
+        <div class="card-option" data-value="1" onclick="selectCard(this)">1</div>
+        <div class="card-option" data-value="2" onclick="selectCard(this)">2</div>
+        <div class="card-option selected" data-value="3" onclick="selectCard(this)">3</div>
+        <div class="card-option" data-value="4" onclick="selectCard(this)">4</div>
+        <div class="card-option" data-value="5" onclick="selectCard(this)">5</div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Journal (optional)</label><textarea class="form-input" id="mood-notes" rows="3" placeholder="What's on your mind?"></textarea></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveMood()">Save</button>
+      <button class="btn btn-secondary" onclick="closeModal('log-mood-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOG PERIOD MODAL -->
+<div class="modal-overlay" id="log-period-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">🌸 Log Period Start</span><button class="modal-close" onclick="closeModal('log-period-modal')">×</button></div>
+    <div class="form-group">
+      <label class="form-label">Period start date</label>
+      <input type="date" class="form-input" id="period-start-input">
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="savePeriodLog()">Save</button>
+      <button class="btn btn-secondary" onclick="closeModal('log-period-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEASUREMENTS MODAL -->
+<div class="modal-overlay" id="measurements-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">📏 Log Measurements</span><button class="modal-close" onclick="closeModal('measurements-modal')">×</button></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Waist (cm)</label><input type="number" class="form-input" id="meas-waist" placeholder="e.g. 72"></div>
+      <div class="form-group"><label class="form-label">Hips (cm)</label><input type="number" class="form-input" id="meas-hips" placeholder="e.g. 94"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Chest (cm)</label><input type="number" class="form-input" id="meas-chest" placeholder="e.g. 88"></div>
+      <div class="form-group"><label class="form-label">Arms (cm)</label><input type="number" class="form-input" id="meas-arms" placeholder="e.g. 28"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Thighs (cm)</label><input type="number" class="form-input" id="meas-thighs" placeholder="e.g. 54"></div>
+      <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="meas-date"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveMeasurements()">Save</button>
+      <button class="btn btn-secondary" onclick="closeModal('measurements-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT EXERCISE PREFS MODAL -->
+<div class="modal-overlay" id="edit-exercise-prefs-modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">💪 Exercise Preferences</span><button class="modal-close" onclick="closeModal('edit-exercise-prefs-modal')">×</button></div>
+    <div class="form-group">
+      <label class="form-label">Exercise types</label>
+      <div class="chip-group" id="ep-exercise-types">
+        <div class="chip" data-value="gym" onclick="toggleChip(this)">🏋️ Gym</div>
+        <div class="chip" data-value="home" onclick="toggleChip(this)">🏠 Home</div>
+        <div class="chip" data-value="yoga" onclick="toggleChip(this)">🧘 Yoga</div>
+        <div class="chip" data-value="cardio" onclick="toggleChip(this)">🏃 Cardio</div>
+        <div class="chip" data-value="dance" onclick="toggleChip(this)">💃 Dance</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Session duration</label>
+      <div class="card-selector" id="ep-duration-sel" style="grid-template-columns:repeat(5,1fr)">
+        <div class="card-option" data-value="15" onclick="selectCard(this)">15m</div>
+        <div class="card-option" data-value="30" onclick="selectCard(this)">30m</div>
+        <div class="card-option selected" data-value="45" onclick="selectCard(this)">45m</div>
+        <div class="card-option" data-value="60" onclick="selectCard(this)">60m</div>
+        <div class="card-option" data-value="90" onclick="selectCard(this)">90m+</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Fitness level</label>
+      <div class="card-selector" id="ep-fitness-sel" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card-option selected" data-value="beginner" onclick="selectCard(this)">🌱 Beginner</div>
+        <div class="card-option" data-value="intermediate" onclick="selectCard(this)">🔥 Intermediate</div>
+        <div class="card-option" data-value="advanced" onclick="selectCard(this)">⚡ Advanced</div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveExercisePrefs()">Save</button>
+      <button class="btn btn-secondary" onclick="closeModal('edit-exercise-prefs-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRE-WORKOUT SETUP MODAL -->
+<div class="modal-overlay" id="pre-workout-modal">
+  <div class="modal" style="max-width:420px;width:92%">
+    <div class="modal-header">
+      <span class="modal-title">🔥 Set Up Your Workout</span>
+      <button class="modal-close" onclick="closeModal('pre-workout-modal')">×</button>
+    </div>
+    <div id="pw-summary" style="font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:500"></div>
+
+    <div class="form-group">
+      <label class="form-label">Reps per exercise</label>
+      <div class="card-selector" id="pw-reps-sel" style="grid-template-columns:repeat(4,1fr)">
+        <div class="card-option" data-value="8" onclick="selectCard(this);_updatePWCalc()">8</div>
+        <div class="card-option selected" data-value="12" onclick="selectCard(this);_updatePWCalc()">12</div>
+        <div class="card-option" data-value="15" onclick="selectCard(this);_updatePWCalc()">15</div>
+        <div class="card-option" data-value="20" onclick="selectCard(this);_updatePWCalc()">20</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Session duration</label>
+      <div class="card-selector" id="pw-dur-sel" style="grid-template-columns:repeat(4,1fr)">
+        <div class="card-option" data-value="15" onclick="selectCard(this);_updatePWCalc()">15 min</div>
+        <div class="card-option selected" data-value="30" onclick="selectCard(this);_updatePWCalc()">30 min</div>
+        <div class="card-option" data-value="45" onclick="selectCard(this);_updatePWCalc()">45 min</div>
+        <div class="card-option" data-value="60" onclick="selectCard(this);_updatePWCalc()">60 min</div>
+      </div>
+    </div>
+
+    <div id="pw-preview" style="background:var(--bg);border-radius:12px;padding:14px;margin-bottom:16px"></div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="_confirmStartWorkout()" style="flex:1;font-size:15px;padding:14px">🔥 Let's Go!</button>
+      <button class="btn btn-secondary" onclick="closeModal('pre-workout-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="add-product-modal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <span class="modal-title">🧴 Add Skincare Product</span>
+      <button class="modal-close" onclick="closeModal('add-product-modal')">×</button>
+    </div>
+
+    <!-- Search from database -->
+    <div style="margin-bottom:16px">
+      <label class="form-label">Search our database</label>
+      <div style="position:relative">
+        <input type="text" class="form-input" id="sp-search"
+          placeholder="Type brand or product name (e.g. CeraVe, niacinamide…)"
+          oninput="searchProductDB(this.value)" autocomplete="off"
+          style="padding-right:36px">
+        <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px">🔍</span>
+      </div>
+      <div id="sp-search-results" style="display:none;border:1.5px solid var(--border);border-radius:12px;margin-top:6px;overflow:hidden;max-height:220px;overflow-y:auto"></div>
+    </div>
+
+    <!-- Divider -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+      <span style="font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap">or enter manually</span>
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+    </div>
+
+    <!-- Manual entry form -->
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <!-- Selected product preview -->
+      <div id="sp-selected-preview" style="display:none;background:var(--primary-light);border-radius:10px;padding:10px 14px;border:1.5px solid var(--primary)">
+        <div style="font-size:11px;font-weight:700;color:var(--primary);margin-bottom:4px">SELECTED FROM DATABASE</div>
+        <div id="sp-selected-name" style="font-size:13px;font-weight:600"></div>
+        <div id="sp-selected-meta" style="font-size:11px;color:var(--muted);margin-top:2px"></div>
+        <button onclick="clearProductSelection()" style="font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;margin-top:4px;padding:0">✕ Clear selection</button>
+      </div>
+
+      <div>
+        <label class="form-label">Product Name *</label>
+        <input type="text" class="form-input" id="sp-name" placeholder="e.g. CeraVe Foaming Cleanser">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="form-label">Category</label>
+          <select class="form-input" id="sp-category">
+            <option value="cleanser">Cleanser</option>
+            <option value="toner">Toner / Essence</option>
+            <option value="serum">Serum / Treatment</option>
+            <option value="moisturiser">Moisturiser</option>
+            <option value="spf">SPF / Sunscreen</option>
+            <option value="exfoliant">Exfoliant / Acid</option>
+            <option value="mask">Mask</option>
+            <option value="eye">Eye Cream</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Used</label>
+          <select class="form-input" id="sp-when">
+            <option value="AM">AM only</option>
+            <option value="PM">PM only</option>
+            <option value="both">AM + PM</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="form-label">Key Ingredients</label>
+        <input type="text" class="form-input" id="sp-ingredients" placeholder="e.g. Niacinamide, Hyaluronic Acid, Retinol">
+      </div>
+      <div>
+        <label class="form-label">How does your skin feel after using it?</label>
+        <select class="form-input" id="sp-feeling">
+          <option value="">— Select —</option>
+          <option value="great">Great — skin loves it</option>
+          <option value="neutral">Neutral — no reaction</option>
+          <option value="irritated">Irritated / Stings</option>
+          <option value="breakout">Breaking out after use</option>
+          <option value="dry">Feels dry / tight</option>
+          <option value="oily">Feels oily / heavy</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="margin-top:4px" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+<!-- Scripts (load order matters — no ES modules) -->
+<script src="js/storage-auth.js"></script>
+<script src="js/phase-onboarding.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/nutrition.js"></script>
+<script src="js/workouts.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/wellness.js"></script>
+<script src="js/profile-init.js"></script>
+<script src="js/app-main.js"></script>
+<script src="js/workout-player.js"></script>
+<script src="js/workout-overrides.js"></script>
+<script src="js/skincare-db.js"></script>
+<script src="js/skincare.js"></script>
+</body>
+</html>

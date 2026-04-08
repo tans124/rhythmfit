@@ -1,0 +1,165 @@
+/* ── SKINCARE INTELLIGENCE ────────────────────────────── */
+
+/* Phase banner */
+.skin-phase-banner{
+  border-radius:16px;padding:16px 20px;margin-bottom:0;
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,var(--primary-light),#fff9fb);
+  border:1.5px solid var(--primary-light);
+}
+.skin-phase-banner-icon{font-size:32px;flex-shrink:0}
+.skin-phase-banner-title{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:2px}
+.skin-phase-banner-text{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* Scan area */
+.skin-scan-card .card-header{margin-bottom:16px}
+.skin-scan-area{
+  background:var(--bg);border-radius:14px;
+  border:2px dashed var(--border);
+  padding:32px 20px;text-align:center;
+  transition:border-color .2s var(--ease-out);
+}
+.skin-scan-area:hover{border-color:var(--primary)}
+.skin-scan-icon{font-size:40px;margin-bottom:10px}
+.skin-scan-placeholder{display:flex;flex-direction:column;align-items:center}
+
+/* Spinner */
+.skin-spinner{
+  width:36px;height:36px;border-radius:50%;
+  border:3px solid var(--primary-light);
+  border-top-color:var(--primary);
+  animation:skin-spin .8s linear infinite;
+  margin:0 auto;
+}
+@keyframes skin-spin{to{transform:rotate(360deg)}}
+
+/* Analysis result */
+.skin-result{padding:4px 0}
+.skin-concerns-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.skin-concern-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;
+  border:1.5px solid;
+}
+.skin-concern-badge.mild{background:#FEF9C3;color:#713F12;border-color:#FDE047}
+.skin-concern-badge.moderate{background:#FED7AA;color:#7C2D12;border-color:#FB923C}
+.skin-concern-badge.severe{background:#FECACA;color:#7F1D1D;border-color:#F87171}
+.skin-concern-badge.clear{background:#D1FAE5;color:#064E3B;border-color:#34D399}
+
+/* Sweat score pill */
+.sweat-score{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#EFF6FF;color:#1D4ED8;
+  border:1px solid #BFDBFE;border-radius:20px;
+  padding:4px 12px;font-size:12px;font-weight:600;
+}
+
+/* Routine tabs */
+.routine-tabs{display:flex;gap:0;border-radius:10px;overflow:hidden;border:1.5px solid var(--border);width:fit-content;margin-bottom:16px}
+.routine-tab{
+  padding:8px 20px;font-size:13px;font-weight:600;cursor:pointer;
+  background:#fff;color:var(--muted);border:none;
+  transition:background .15s,color .15s;
+}
+.routine-tab.active{background:var(--primary);color:#fff}
+
+/* Routine steps */
+.routine-steps{display:flex;flex-direction:column;gap:10px}
+.routine-step{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--bg);border-radius:12px;padding:12px 14px;
+}
+.routine-step-num{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  margin-top:1px;
+}
+.routine-step-content{flex:1;min-width:0}
+.routine-step-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.routine-step-detail{font-size:12px;color:var(--muted);line-height:1.5}
+.routine-step-why{
+  font-size:11px;color:var(--primary);margin-top:4px;font-style:italic;
+}
+
+/* Product cards */
+.product-card{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 14px;border-radius:12px;
+  background:var(--bg);margin-bottom:8px;
+}
+.product-card:last-child{margin-bottom:0}
+.product-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--primary-light);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.product-info{flex:1;min-width:0}
+.product-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.product-meta{font-size:11px;color:var(--muted)}
+.product-status{
+  font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;margin-top:4px;display:inline-block;
+}
+.product-status.keep{background:#D1FAE5;color:#065F46}
+.product-status.adjust{background:#FEF3C7;color:#92400E}
+.product-status.stop{background:#FEE2E2;color:#991B1B}
+.product-status.pending{background:#F1F5F9;color:var(--muted)}
+
+/* Recommended products */
+.rec-product{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:12px;
+  border:1.5px solid var(--border);margin-bottom:8px;
+}
+.rec-product:last-child{margin-bottom:0}
+.rec-product-info{flex:1;min-width:0}
+.rec-product-name{font-size:13px;font-weight:600}
+.rec-product-reason{font-size:12px;color:var(--muted);margin-top:2px}
+.rec-product-links{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.buy-link{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;
+  text-decoration:none;
+  transition:opacity .15s;
+}
+.buy-link:hover{opacity:.8}
+.buy-link.amazon{background:#FF9900;color:#000}
+.buy-link.walmart{background:#0071CE;color:#fff}
+.buy-link.iherb{background:#83B817;color:#fff}
+
+/* Skin diary entries */
+.diary-entry{
+  display:flex;gap:12px;padding:12px;border-radius:12px;
+  background:var(--bg);margin-bottom:8px;cursor:pointer;
+  transition:background .15s;
+}
+.diary-entry:hover{background:var(--primary-light)}
+.diary-entry:last-child{margin-bottom:0}
+.diary-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.diary-thumb-placeholder{
+  width:52px;height:52px;border-radius:10px;
+  background:var(--primary-light);display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.diary-info{flex:1;min-width:0}
+.diary-date{font-size:12px;color:var(--muted);margin-bottom:2px}
+.diary-concerns{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.diary-concern-chip{
+  font-size:10px;padding:2px 7px;border-radius:8px;
+  background:var(--primary-light);color:var(--primary);font-weight:600;
+}
+
+/* Ingredient conflict alert */
+.conflict-alert{
+  background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:12px;
+  padding:12px 14px;display:flex;gap:10px;align-items:flex-start;margin-top:10px;
+}
+.conflict-alert-icon{font-size:18px;flex-shrink:0}
+.conflict-alert-text{font-size:12px;color:#92400E;line-height:1.5}
+
+/* Section divider within result */
+.skin-section-title{
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted);margin:16px 0 8px;
+}

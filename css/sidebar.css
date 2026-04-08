@@ -1,0 +1,70 @@
+/* ── APP LAYOUT ──────────────────────────────────────── */
+    /* ── APP LAYOUT ──────────────────────────────────────── */
+    #app-screen{display:none;min-height:100vh}
+    .app-layout{display:flex;min-height:100vh}
+
+
+/* ── SIDEBAR ─────────────────────────────────────────── */
+    /* ── SIDEBAR ─────────────────────────────────────────── */
+    .sidebar{
+      width:240px;
+      background:var(--sidebar);
+      border-right:1px solid var(--sidebar-border);
+      padding:20px 0;position:fixed;left:0;top:0;height:100vh;
+      overflow-y:auto;z-index:200;
+      transition:transform .3s var(--ease-out);
+    }
+    /* Subtle sidebar gradient */
+    .sidebar::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:300px;
+      background:radial-gradient(ellipse 160% 40% at 50% 0%, rgba(194,24,91,.07) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .sidebar-logo{padding:0 20px 20px;border-bottom:1px solid var(--sidebar-border);margin-bottom:12px;position:relative}
+    .sidebar-logo-inner{display:flex;align-items:center;gap:10px}
+    .sidebar-logo-wordmark{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400;letter-spacing:-.2px;color:#F2F0F4}
+    .sidebar-logo-wordmark span{color:var(--primary)}
+    .sidebar-user{padding:12px 20px;font-size:13px;color:var(--sidebar-text)}
+    .sidebar-user strong{display:block;color:#DEDADE;font-size:14px;margin-bottom:2px;font-weight:600}
+    .nav-list{list-style:none}
+    .nav-link{
+      display:flex;align-items:center;gap:10px;padding:10px 20px;
+      color:var(--sidebar-text);cursor:pointer;font-size:13px;font-weight:500;
+      border-left:2px solid transparent;
+      transition:background .15s var(--ease-out),color .15s var(--ease-out),border-color .15s;
+      text-decoration:none;user-select:none;letter-spacing:.01em;position:relative;
+    }
+    .nav-link:hover{background:var(--sidebar-hover);color:#D4CFD8}
+    .nav-link.active{
+      color:var(--primary);border-left-color:var(--primary);
+      background:var(--sidebar-active);
+    }
+    .nav-link.active::after{
+      content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+      background:var(--primary);
+      box-shadow:0 0 12px rgba(194,24,91,.5);
+    }
+    .nav-icon{font-size:15px;width:20px;text-align:center;opacity:.9}
+    .nav-section{padding:18px 20px 6px;font-size:10px;font-weight:700;color:#2E2A32;text-transform:uppercase;letter-spacing:.12em}
+    .sidebar-bottom{padding:12px 20px;border-top:1px solid var(--sidebar-border);margin-top:auto}
+    .sidebar-bottom a{
+      color:#484050;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;
+      transition:color .15s var(--ease-out);border-radius:8px;padding:6px 0;
+    }
+    .sidebar-bottom a:hover{color:#F87171}
+
+    /* ── MAIN CONTENT ────────────────────────────────────── */
+    .main-content{margin-left:240px;flex:1;min-height:100vh;background:var(--bg)}
+    .page-header{
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(16px) saturate(180%);
+      -webkit-backdrop-filter:blur(16px) saturate(180%);
+      border-bottom:1px solid var(--border);
+      padding:16px 28px;position:sticky;top:0;z-index:100;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .page-header-title{
+      font-family:'DM Serif Display',serif;
+      font-size:19px;font-weight:400;letter-spacing:-.2px;line-height:1.2;
+    }
+    .page-body{padding:24px 28px;max-width:960px}

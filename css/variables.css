@@ -1,0 +1,72 @@
+/* ── DESIGN TOKENS ─────────────────────────────────── */
+:root{
+  /* Brand */
+  --primary:#C2185B;
+  --primary-dark:#880E4F;
+  --primary-mid:#A31450;
+  --primary-light:#FCE4EC;
+  --primary-faint:#FFF5F8;
+  --gold:#C9A84C;
+  --gold-light:#F9F3E3;
+  --accent:#E91E8C;
+
+  /* Surfaces */
+  --bg:#F4EFF2;
+  --bg-2:#F9F5F7;
+  --card:#FFFFFF;
+  --card-elevated:#FFFFFF;
+
+  /* Sidebar */
+  --sidebar:#0C0C0E;
+  --sidebar-border:#1A1A1E;
+  --sidebar-text:#6B6B78;
+  --sidebar-hover:#141418;
+  --sidebar-active:rgba(194,24,91,.12);
+  --sidebar-active-glow:rgba(194,24,91,.06);
+
+  /* Text */
+  --text:#0F0A0D;
+  --muted:#7A7080;
+  --border:#EAE3E8;
+  --border-light:#F0EAF0;
+
+  /* Status */
+  --success:#047857;
+  --warning:#B45309;
+  --danger:#9F1239;
+  --info:#1D4ED8;
+
+  /* Cycle phases */
+  --menstrual:#C2185B;
+  --follicular:#065F46;
+  --ovulatory:#92400E;
+  --luteal:#4C1D95;
+
+  /* Geometry */
+  --radius-card:16px;
+  --radius-btn:10px;
+  --radius-input:10px;
+
+  /* Shadow system */
+  --shadow:
+    0 1px 2px rgba(194,24,91,.04),
+    0 2px 8px rgba(0,0,0,.05),
+    0 0 0 1px rgba(0,0,0,.03);
+  --shadow-md:
+    0 2px 4px rgba(194,24,91,.06),
+    0 8px 24px rgba(0,0,0,.09),
+    0 0 0 1px rgba(0,0,0,.04);
+  --shadow-lg:
+    0 4px 8px rgba(194,24,91,.08),
+    0 20px 48px rgba(0,0,0,.14),
+    0 0 0 1px rgba(0,0,0,.05);
+  --shadow-float:
+    0 8px 16px rgba(194,24,91,.10),
+    0 32px 64px rgba(0,0,0,.16),
+    inset 0 1px 0 rgba(255,255,255,.9);
+
+  /* Easing */
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --ease-in-out:cubic-bezier(0.65,0,0.35,1);
+}
